@@ -33,6 +33,8 @@
     --shadow: 0 1px 2px rgba(28,36,32,.04), 0 10px 30px rgba(28,36,32,.06);
     --shadow-lg: 0 8px 24px rgba(28,36,32,.08), 0 20px 48px rgba(28,36,32,.08);
     --hero-overlay: linear-gradient(180deg, rgba(12,22,17,.55) 0%, rgba(12,22,17,.12) 32%, rgba(12,22,17,.82) 100%);
+    /* Netlify injects its badge in the bottom-right corner in an isolated frame; keep fixed UI above it. */
+    --corner-badge-space: 72px;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -267,7 +269,7 @@
   .bk-row:last-child { border-bottom: 0; padding-bottom: 0; }
 
   .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: #1c2420; color: #f6f3ea; padding: 14px 20px; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.22); z-index: 60; max-width: min(92vw, 460px); font-size: .94rem; line-height: 1.5; }
-  @media (max-width: 720px) { .toast { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); } }
+  @media (max-width: 720px) { .toast { bottom: calc(170px + env(safe-area-inset-bottom, 0px)); } }
   .toast[hidden] { display: none; }
 
   /* ---------- Modal / roster details ---------- */
@@ -434,8 +436,8 @@
     .caption { display: none; }
     .carousel-foot { justify-content: center; }
 
-    .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
-    .nav-shell { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); top: auto; margin-top: 0; padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 10px 30px rgba(28,36,32,.16); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 50; }
+    .wrap { padding-bottom: calc(112px + var(--corner-badge-space) + env(safe-area-inset-bottom, 0px)); }
+    .nav-shell { position: fixed; left: 12px; right: 12px; bottom: calc(12px + var(--corner-badge-space) + env(safe-area-inset-bottom, 0px)); top: auto; margin-top: 0; padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 10px 30px rgba(28,36,32,.16); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 50; }
     :root[data-theme="dark"] .nav-shell { background: rgba(24,34,29,.94); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nav-shell { background: rgba(24,34,29,.94); box-shadow: 0 10px 30px rgba(0,0,0,.35); } }
     .nav-mobile-bar { display: none; }
