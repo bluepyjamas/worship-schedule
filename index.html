@@ -4,81 +4,131 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Victory Tacloban Worship Team Schedule</title>
+<link rel="icon" type="image/jpeg" href="victory-logo.jpg">
+<link rel="apple-touch-icon" href="victory-logo.jpg">
+<script>
+  /* A manifest needs http(s); loading it from file:// causes a CORS error. */
+  if (/^https?:$/.test(location.protocol)) {
+    const m = document.createElement('link');
+    m.rel = 'manifest';
+    m.href = 'manifest.json';
+    document.head.appendChild(m);
+  }
+</script>
+<meta name="theme-color" content="#244235">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Victory Tacloban">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: light;
-    --bg: #f4f1ea; --surface: #fffdf8; --ink: #1d2521; --muted: #646c66;
-    --line: #e0d9cb; --accent: #8a6522; --green: #244235; --green-2: #2f5546; --on-green: #f4f1ea;
-    --danger: #9b2c2c;
-    --shadow: 0 1px 2px rgba(29,37,33,.06), 0 8px 24px rgba(29,37,33,.06);
+    --bg: #f6f4ef; --bg-alt: #efeae0; --surface: #ffffff; --surface-2: #fbf9f5;
+    --ink: #1c2420; --muted: #66706a;
+    --line: #e4ddd0; --line-strong: #d3c9b6;
+    --accent: #8a6522; --accent-soft: #f3ead8;
+    --green: #244235; --green-2: #2f5546; --green-soft: #e9f0ec; --on-green: #f6f3ea;
+    --danger: #a63a3a; --danger-soft: #fbefef;
+    --radius: 14px; --radius-sm: 8px;
+    --shadow: 0 1px 2px rgba(28,36,32,.04), 0 10px 30px rgba(28,36,32,.06);
+    --shadow-lg: 0 8px 24px rgba(28,36,32,.08), 0 20px 48px rgba(28,36,32,.08);
+    --hero-overlay: linear-gradient(180deg, rgba(12,22,17,.55) 0%, rgba(12,22,17,.12) 32%, rgba(12,22,17,.82) 100%);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --bg: #121815; --surface: #19211d; --ink: #ebe6d9; --muted: #98a29b;
-      --line: #2b3832; --accent: #d1a65a; --green: #2f5546; --green-2: #3b6352; --on-green: #f3efe4;
-      --danger: #e08a8a;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+      --bg: #111714; --bg-alt: #16201b; --surface: #18221d; --surface-2: #1d2923;
+      --ink: #ece8dd; --muted: #9aa6a0;
+      --line: #2a3832; --line-strong: #3a4b43;
+      --accent: #d6ad63; --accent-soft: #2a2518;
+      --green: #345e4d; --green-2: #3f6e5b; --green-soft: #1a2a24; --on-green: #f3efe5;
+      --danger: #e28b8b; --danger-soft: #2a1b1b;
+      --shadow: 0 1px 2px rgba(0,0,0,.25), 0 10px 30px rgba(0,0,0,.22);
+      --shadow-lg: 0 10px 28px rgba(0,0,0,.32), 0 24px 50px rgba(0,0,0,.28);
+      --hero-overlay: linear-gradient(180deg, rgba(7,12,10,.62) 0%, rgba(7,12,10,.18) 32%, rgba(7,12,10,.88) 100%);
     }
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #121815; --surface: #19211d; --ink: #ebe6d9; --muted: #98a29b;
-    --line: #2b3832; --accent: #d1a65a; --green: #2f5546; --green-2: #3b6352; --on-green: #f3efe4;
-    --danger: #e08a8a;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    --bg: #111714; --bg-alt: #16201b; --surface: #18221d; --surface-2: #1d2923;
+    --ink: #ece8dd; --muted: #9aa6a0;
+    --line: #2a3832; --line-strong: #3a4b43;
+    --accent: #d6ad63; --accent-soft: #2a2518;
+    --green: #345e4d; --green-2: #3f6e5b; --green-soft: #1a2a24; --on-green: #f3efe5;
+    --danger: #e28b8b; --danger-soft: #2a1b1b;
+    --shadow: 0 1px 2px rgba(0,0,0,.25), 0 10px 30px rgba(0,0,0,.22);
+    --shadow-lg: 0 10px 28px rgba(0,0,0,.32), 0 24px 50px rgba(0,0,0,.28);
+    --hero-overlay: linear-gradient(180deg, rgba(7,12,10,.62) 0%, rgba(7,12,10,.18) 32%, rgba(7,12,10,.88) 100%);
   }
-  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  :root { box-sizing: border-box; }
   *, *::before, *::after { box-sizing: inherit; }
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  html { scroll-padding-top: 20px; scroll-behavior: smooth; }
   body {
-    margin: 0; min-height: 100%; background: var(--bg); color: var(--ink);
+    margin: 0; min-height: 100%;
+    background: radial-gradient(1200px 500px at 50% -10%, var(--bg-alt), transparent 70%), var(--bg);
+    color: var(--ink);
     font-family: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    transition: background-color .25s ease, color .25s ease;
   }
-  h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; margin: 0; line-height: 1.1; }
+  .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .skip-link:focus { left: 16px; top: 16px; width: auto; height: auto; padding: 10px 14px; background: var(--surface); color: var(--ink); border-radius: 10px; z-index: 100; box-shadow: var(--shadow-lg); }
+  h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; margin: 0; line-height: 1.08; letter-spacing: -.01em; }
   p { margin: 0; }
-  button { font: inherit; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::selection { background: var(--accent-soft); color: var(--ink); }
 
   /* ---------- Hero carousel ---------- */
-  .hero { position: relative; height: clamp(320px, 50vh, 500px); overflow: hidden; background: var(--green); }
-  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
-  .slide.on { opacity: 1; }
-  .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; display: block; }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,24,19,.45) 0%, rgba(13,24,19,.05) 28%, rgba(13,24,19,.8) 100%); pointer-events: none; }
+  .hero { position: relative; height: clamp(360px, 52vh, 560px); overflow: hidden; background: #1a2a24; isolation: isolate; }
+  .slide { position: absolute; inset: 0; opacity: 0; transform: scale(1.02); transition: opacity .9s ease, transform 1.4s ease; }
+  .slide.on { opacity: 1; transform: scale(1); }
+  .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; filter: saturate(.9) contrast(1.02); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: var(--hero-overlay); pointer-events: none; z-index: 1; }
+  .hero::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.18)); z-index: 1; pointer-events: none; }
 
-  .topbar { position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 3; padding: 14px 20px; max-width: 980px; margin: 0 auto; display: flex; align-items: center; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; background: var(--surface); color: var(--ink); padding: 6px 14px 6px 10px; border-radius: 999px; box-shadow: var(--shadow); text-decoration: none; min-height: 44px; }
-  .brand img { height: 32px; width: auto; max-width: 140px; display: block; }
-  .brand .wordmark { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 1.35rem; letter-spacing: .01em; line-height: 1; }
+  .topbar { position: absolute; top: 0; left: 0; right: 0; z-index: 4; padding: calc(16px + env(safe-area-inset-top, 0px)) 24px 16px; max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; background: rgba(255,253,248,.94); color: #1c2420; padding: 8px 18px 8px 10px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.12); text-decoration: none; min-height: 48px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.5); }
+  :root[data-theme="dark"] .brand { background: rgba(24,34,29,.92); color: var(--ink); border-color: rgba(255,255,255,.08); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand { background: rgba(24,34,29,.92); color: var(--ink); border-color: rgba(255,255,255,.08); } }
+  .brand img { height: 34px; width: auto; max-width: 150px; display: block; border-radius: 4px; }
+  .brand .wordmark { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 1.45rem; letter-spacing: .01em; line-height: 1; white-space: nowrap; }
   .brand .wordmark[hidden], .brand img[hidden] { display: none; }
 
-  .hero-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 0 20px 62px; max-width: 980px; margin: 0 auto; color: #fbf8f1; }
-  .hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); margin-bottom: 8px; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
-  .hero .sub { font-size: 1.02rem; opacity: .92; max-width: 56ch; }
+  .theme-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; min-height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(17,23,20,.28); color: #f6f3ea; cursor: pointer; font-size: .88rem; font-weight: 600; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 4px 14px rgba(0,0,0,.12); transition: background .2s, transform .15s, border-color .2s; }
+  .theme-toggle:hover { background: rgba(17,23,20,.42); transform: translateY(-1px); }
+  .theme-toggle svg { width: 18px; height: 18px; flex: 0 0 auto; }
+  .theme-toggle .label { display: inline; }
+  @media (max-width: 860px) { .theme-toggle .label { display: none; } .theme-toggle { padding: 10px; width: 44px; justify-content: center; } }
 
-  .nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(251,248,241,.9); color: #1d2521; cursor: pointer; display: grid; place-items: center; }
-  .nav:hover { background: #fff; }
-  .nav.prev { left: 12px; } .nav.next { right: 12px; }
+  .hero-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 0 24px 74px; max-width: 1120px; margin: 0 auto; color: #fbf8f2; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(251,248,242,.82); margin-bottom: 14px; }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: rgba(251,248,242,.6); }
+  .hero h1 { font-size: clamp(2.6rem, 6.2vw, 4.2rem); margin-bottom: 10px; text-shadow: 0 4px 24px rgba(0,0,0,.28); max-width: 760px; }
+  .hero .sub { font-size: 1.06rem; color: rgba(251,248,242,.9); max-width: 560px; line-height: 1.7; }
+
+  .nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(251,248,241,.92); color: #1d2521; cursor: pointer; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.14); transition: transform .15s, background .2s; }
+  .nav:hover { background: #fff; transform: translateY(-50%) scale(1.04); }
+  .nav.prev { left: 20px; } .nav.next { right: 20px; }
   .nav svg { width: 20px; height: 20px; }
-  .carousel-foot { position: absolute; z-index: 3; left: 0; right: 0; bottom: 56px; max-width: 980px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: flex-end; align-items: center; gap: 14px; pointer-events: none; }
-  .caption { color: rgba(255,255,255,.85); font-size: .78rem; }
-  .dots { display: flex; gap: 4px; pointer-events: auto; }
-  .dot { width: 24px; height: 24px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
-  .dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.5); transition: background .2s, width .2s; }
-  .dot[aria-current="true"]::before { background: #fff; width: 22px; border-radius: 6px; }
+  .carousel-foot { position: absolute; z-index: 4; left: 0; right: 0; bottom: 24px; max-width: 1120px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; pointer-events: none; }
+  .caption { color: rgba(255,255,255,.82); font-size: .8rem; letter-spacing: .01em; }
+  .dots { display: flex; gap: 4px; pointer-events: auto; margin-left: auto; }
+  .dot { width: 28px; height: 28px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+  .dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.45); transition: all .25s ease; }
+  .dot:hover::before { background: rgba(255,255,255,.75); }
+  .dot[aria-current="true"]::before { background: #fff; width: 24px; border-radius: 6px; }
 
   /* ---------- Layout ---------- */
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px 72px; }
   .panel {
-    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
-    padding: 24px; margin-top: -44px; position: relative; z-index: 4;
-    display: grid; grid-template-columns: 1fr auto; gap: 16px 28px; align-items: end;
+    background: linear-gradient(180deg, var(--surface), var(--surface-2)); border: 1px solid var(--line); box-shadow: var(--shadow-lg);
+    padding: 28px 30px; margin-top: -40px; position: relative; z-index: 5;
+    display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px 32px; align-items: end;
+    border-radius: 20px;
   }
-  .panel label { display: block; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+  .panel label { display: block; font-size: .82rem; font-weight: 700; color: var(--muted); margin-bottom: 10px; letter-spacing: .04em; text-transform: uppercase; }
   .select-wrap { position: relative; }
   .select-wrap::after {
     content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px;
@@ -86,124 +136,354 @@
     transform: translateY(-70%) rotate(45deg); pointer-events: none;
   }
   select {
-    width: 100%; appearance: none; -webkit-appearance: none; font: inherit; font-size: 1.05rem;
-    padding: 14px 46px 14px 16px; border: 1px solid var(--line); border-radius: 4px;
-    background: var(--bg); color: var(--ink); cursor: pointer;
+    width: 100%; appearance: none; -webkit-appearance: none; font: inherit; font-size: 1rem;
+    padding: 14px 46px 14px 16px; border: 1px solid var(--line-strong); border-radius: 12px;
+    background: var(--surface-2); color: var(--ink); cursor: pointer; min-height: 52px;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
   }
-  select:hover { border-color: var(--muted); }
-  .panel-note { color: var(--muted); font-size: .92rem; max-width: 30ch; }
+  select:hover { border-color: #b7aa90; }
+  select:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); outline: none; }
+  .panel-note { color: var(--muted); font-size: .92rem; max-width: 34ch; line-height: 1.7; padding-bottom: 4px; }
 
-  /* ---------- Tabs ---------- */
-  .tabs { display: flex; gap: 4px; margin-top: 32px; border-bottom: 2px solid var(--ink); }
-  .tab { padding: 12px 20px; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; font-weight: 600; color: var(--muted); cursor: pointer; }
-  .tab:hover { color: var(--ink); }
-  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  /* ---------- Navigation ---------- */
+  .nav-shell { margin-top: 28px; position: sticky; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 30; }
+  .nav-mobile-bar { display: none; }
+  .nav-mobile-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .nav-mobile-kicker { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .nav-mobile-title { font-size: 1rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; min-height: 42px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink); font-weight: 600; cursor: pointer; }
+  .nav-toggle svg { width: 18px; height: 18px; transition: transform .2s ease; }
+  .nav-shell.open .nav-toggle svg { transform: rotate(180deg); }
 
-  #view { margin-top: 24px; min-height: 160px; }
+  .tabs { display: flex; gap: 8px; padding: 6px; background: rgba(255,255,255,.9); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow-x: auto; -webkit-overflow-scrolling: touch; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  :root[data-theme="dark"] .tabs { background: rgba(24,34,29,.9); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tabs { background: rgba(24,34,29,.9); } }
+  .tab { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; background: transparent; border: 0; border-radius: 11px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all .18s ease; white-space: nowrap; min-height: 46px; flex: 0 0 auto; }
+  .tab:hover { color: var(--ink); background: var(--bg-alt); }
+  .tab[aria-selected="true"] { color: var(--green); background: linear-gradient(135deg, var(--green-soft), var(--surface)); box-shadow: inset 0 0 0 1px rgba(36,66,53,.1), 0 4px 12px rgba(28,36,32,.06); }
+  :root[data-theme="dark"] .tab[aria-selected="true"] { color: #dcebe4; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tab[aria-selected="true"] { color: #dcebe4; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); } }
+  .tab-icon { width: 18px; height: 18px; flex: 0 0 auto; opacity: .9; }
+  .tab-label { display: inline; }
+
+  #view { margin-top: 24px; min-height: 180px; }
 
   /* ---------- Schedule list ---------- */
-  .person-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
-  .person-head h2 { font-size: 2.1rem; }
-  .count { color: var(--muted); font-size: .92rem; font-weight: 600; }
-  .service { display: grid; grid-template-columns: 104px 1fr; gap: 28px; padding: 28px 0; border-bottom: 1px solid var(--line); }
-  .date { background: var(--green); color: var(--on-green); text-align: center; padding: 18px 8px; align-self: start; border-radius: 4px; }
-  .date .dow { display: block; font-size: .78rem; font-weight: 600; opacity: .9; }
-  .date .day { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.8rem; line-height: 1; font-weight: 600; margin: 6px 0 4px; }
-  .date .mon { display: block; font-size: .88rem; }
+  .person-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding: 4px 2px 16px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .person-head h2 { font-size: clamp(2rem, 4vw, 2.7rem); color: var(--ink); }
+  .count { color: var(--muted); font-size: .88rem; font-weight: 700; background: var(--surface); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+  .youth-intro { padding: 22px 24px; margin-bottom: 24px; background: linear-gradient(180deg, var(--surface), var(--surface-2)); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+  .youth-intro h2 { font-size: 2rem; margin-bottom: 8px; }
+  .youth-intro p { max-width: 70ch; line-height: 1.65; }
+  .sheet-link { display: inline-flex; align-items: center; margin-top: 14px; color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid transparent; }
+  .sheet-link:hover { border-bottom-color: currentColor; }
+
+  .service { position: relative; overflow: hidden; grid-template-columns: 112px 1fr; gap: 30px; padding: 28px; margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); transition: transform .18s ease, box-shadow .18s ease; }
+  .service::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--accent), var(--green-2)); opacity: .5; }
+  .service:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .date { background: linear-gradient(180deg, var(--green-2), var(--green)); color: var(--on-green); text-align: center; padding: 20px 10px; align-self: start; border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.15); }
+  .date .dow { display: block; font-size: .74rem; font-weight: 700; opacity: .88; letter-spacing: .12em; }
+  .date .day { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 3rem; line-height: .95; font-weight: 600; margin: 8px 0 6px; }
+  .date .mon { display: block; font-size: .86rem; font-weight: 500; opacity: .95; }
   .service-title { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-  .service h3 { font-size: 1.5rem; }
-  .next-tag { font-size: .72rem; font-weight: 700; background: var(--accent); color: var(--surface); padding: 3px 10px; border-radius: 999px; }
-  .time { color: var(--muted); margin: 4px 0 18px; font-size: .95rem; }
-  .role { display: flex; align-items: baseline; gap: 10px; padding: 12px 14px; margin: 0 0 6px; background: var(--bg); border-left: 3px solid var(--accent); border-radius: 2px; }
-  .role .k { color: var(--muted); font-size: .88rem; }
-  .role strong { font-weight: 700; }
-  h4 { font-size: .85rem; color: var(--muted); font-weight: 600; margin: 20px 0 8px; }
-  .team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
-  .team li { display: flex; flex-direction: column; font-weight: 500; }
-  .team span { color: var(--muted); font-size: .8rem; font-weight: 400; }
+  .service h3 { font-size: 1.7rem; color: var(--ink); }
+  .next-tag { font-size: .68rem; font-weight: 700; letter-spacing: .08em; background: var(--accent-soft); color: var(--accent); padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(138,101,34,.15); }
+  .time { color: var(--muted); margin: 6px 0 20px; font-size: .95rem; }
+  .role { display: flex; align-items: baseline; gap: 10px; padding: 13px 16px; margin: 0 0 8px; background: var(--green-soft); border-left: 4px solid var(--green-2); border-radius: 0 10px 10px 0; }
+  .role .k { color: var(--muted); font-size: .86rem; }
+  .role strong { font-weight: 700; color: var(--ink); }
+  h4 { font-size: .76rem; color: var(--muted); font-weight: 700; margin: 22px 0 10px; letter-spacing: .1em; text-transform: uppercase; }
+  .team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; }
+  .team li { display: flex; flex-direction: column; font-weight: 600; padding: 10px 0; border-bottom: 1px dashed var(--line); gap: 2px; }
+  .team span { color: var(--muted); font-size: .78rem; font-weight: 500; }
   .team .vacant { color: var(--muted); font-weight: 400; font-style: italic; }
-  .songs { margin: 0; padding-left: 1.5em; display: grid; gap: 4px; }
-  .songs li { padding-left: 4px; }
+  .songs { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; }
+  .songs li { padding-left: 6px; }
   .songs li::marker { color: var(--accent); font-weight: 700; }
+  .song-meta, .song-links, .song-notes { margin: 4px 0 0; font-size: .9rem; }
+  .song-meta, .song-notes { color: var(--muted); }
+  .song-links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .song-links a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .song-links a:hover { text-decoration: underline; }
+  .song-notes { font-style: italic; }
   .muted { color: var(--muted); font-size: .95rem; }
-  .empty, .notice { padding: 32px 24px; border: 1px dashed var(--line); border-radius: 4px; color: var(--muted); text-align: center; background: var(--surface); }
-  .notice.error { border-color: var(--danger); color: var(--danger); text-align: left; }
+  .empty, .notice { padding: 36px 28px; border: 1px dashed var(--line-strong); border-radius: 16px; color: var(--muted); text-align: center; background: var(--surface); box-shadow: var(--shadow); }
+  .notice.error { border-color: rgba(166,58,58,.35); color: var(--danger); text-align: left; background: var(--danger-soft); }
   .notice.error p + p { margin-top: 8px; }
 
   /* ---------- Buttons ---------- */
-  .btn { padding: 10px 18px; border-radius: 4px; border: 1px solid var(--green); background: var(--green); color: var(--on-green); font-weight: 600; cursor: pointer; }
-  .btn:hover { background: var(--green-2); }
-  .btn:disabled { opacity: .55; cursor: progress; }
-  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-  .btn.ghost:hover { border-color: var(--muted); }
-  .btn.small { padding: 6px 12px; font-size: .9rem; }
-  .btn.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
-  .mini-select { width: auto; max-width: 100%; padding: 10px 14px; font-size: .95rem; }
+  .btn { padding: 11px 20px; border-radius: 11px; border: 1px solid var(--green); background: linear-gradient(135deg, var(--green), var(--green-2)); color: var(--on-green); font-weight: 600; cursor: pointer; transition: all .18s ease; min-height: 44px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .btn:hover { background: var(--green-2); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn:disabled { opacity: .55; cursor: progress; transform: none; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); box-shadow: none; }
+  .btn.ghost:hover { border-color: var(--muted); background: var(--bg-alt); }
+  .btn.small { padding: 8px 14px; font-size: .86rem; min-height: 38px; border-radius: 9px; }
+  .btn.danger { background: transparent; color: var(--danger); border-color: rgba(166,58,58,.35); }
+  .btn.danger:hover { background: var(--danger-soft); }
+  .mini-select { width: auto; max-width: 100%; padding: 10px 14px; font-size: .92rem; min-height: 42px; }
 
   /* ---------- Calendar ---------- */
-  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-  .cal-head h2 { font-size: 1.9rem; }
-  .cal-nav { display: flex; gap: 6px; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .cal-head h2 { font-size: 2rem; }
+  .cal-nav { display: flex; gap: 8px; align-items: center; }
   .cal-nav .btn { min-width: 44px; min-height: 44px; padding: 8px 12px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; color: var(--muted); font-size: .85rem; }
-  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
-  .legend .l-serving { background: var(--green); } .legend .l-booked { background: var(--accent); } .legend .l-open { border: 1.5px solid var(--muted); }
-  .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); background: var(--line); }
-  .cal > * { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .cal-dow { padding: 8px 4px; text-align: center; font-size: .78rem; color: var(--muted); font-weight: 600; background: var(--surface); }
-  .cal-day { min-height: 78px; padding: 6px; text-align: left; background: var(--bg); color: var(--ink); border-top: 0; border-left: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
-  .cal-day .n { font-weight: 600; font-size: .9rem; min-width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; }
-  .cal-day.out { opacity: .4; }
-  .cal-day.past { opacity: .6; }
-  .cal-day.has { background: var(--surface); cursor: pointer; }
-  .cal-day.has:hover { background: var(--bg); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 16px; color: var(--muted); font-size: .84rem; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+  .legend .l-serving { background: var(--green); } .legend .l-booked { background: var(--accent); } .legend .l-open { border: 1.5px solid var(--muted); background: transparent; }
+  .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+  .cal-dow { padding: 12px 4px; text-align: center; font-size: .74rem; color: var(--muted); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--surface-2); }
+  .cal-day { min-height: 92px; padding: 10px; text-align: left; background: var(--surface); color: var(--ink); border: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; transition: background-color .15s ease; }
+  .cal-day .n { font-weight: 600; font-size: .9rem; min-width: 28px; height: 28px; display: grid; place-items: center; border-radius: 999px; }
+  .cal-day.out { background: var(--bg); }
+  .cal-day.out .n { opacity: .45; }
+  .cal-day.past { opacity: .72; }
+  .cal-day.has { cursor: pointer; }
+  .cal-day.has:hover { background: var(--bg-alt); }
   .cal-day.today .n { background: var(--ink); color: var(--bg); }
-  .cal-day.sel { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .pill { font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; line-height: 1.4; }
+  .cal-day.sel { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-soft); }
+  .pill { font-size: .68rem; font-weight: 700; padding: 4px 8px; border-radius: 999px; line-height: 1.3; }
   .pill.serving { background: var(--green); color: var(--on-green); }
-  .pill.booked { background: var(--accent); color: var(--surface); }
-  .pill.open { border: 1px solid var(--muted); color: var(--muted); font-weight: 600; }
-  .pill.set { background: var(--bg); border: 1px solid var(--line); color: var(--ink); }
+  .pill.booked { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(138,101,34,.18); }
+  .pill.open { border: 1px solid var(--line-strong); color: var(--muted); font-weight: 600; background: transparent; }
+  .pill.set { background: var(--bg-alt); border: 1px solid var(--line); color: var(--ink); }
 
   .day-detail { margin-top: 28px; }
-  .day-detail > h3 { font-size: 1.7rem; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-  .svc-card { padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .svc-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 12px; }
-  .svc-top h4 { margin: 0; font-size: 1.05rem; color: var(--ink); }
-  .svc-top .muted { font-size: .9rem; }
-  .book-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
-  .book-row label { font-size: .85rem; color: var(--muted); font-weight: 600; }
-  .status-line { margin-top: 16px; padding: 10px 14px; background: var(--bg); border-left: 3px solid var(--accent); border-radius: 2px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
-  .status-line.serving { border-left-color: var(--green-2); }
-  .vols { margin-top: 12px; font-size: .9rem; color: var(--muted); }
-  .my-bookings { margin-top: 32px; }
-  .my-bookings h3 { font-size: 1.5rem; margin-bottom: 8px; }
-  .bk-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .day-detail > h3 { font-size: 1.9rem; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .day-detail .svc-card { padding: 20px; margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+  .svc-card { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .svc-top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 12px; margin-bottom: 14px; justify-content: space-between; }
+  .svc-top h4 { margin: 0; font-size: 1.08rem; color: var(--ink); font-family: Figtree, system-ui, sans-serif; font-weight: 700; }
+  .svc-top .muted { font-size: .9rem; display: block; margin-top: 4px; }
+  .book-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; padding: 14px; background: var(--bg-alt); border-radius: 12px; border: 1px solid var(--line); }
+  .book-row .book-label { font-size: .85rem; color: var(--muted); font-weight: 700; }
+  .status-line { margin-top: 16px; padding: 14px 16px; background: var(--bg-alt); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+  .status-line.serving { border-left-color: var(--green-2); background: var(--green-soft); }
+  .vols { margin-top: 14px; font-size: .9rem; color: var(--muted); }
+  .my-bookings { margin-top: 32px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+  .my-bookings h3 { font-size: 1.6rem; margin-bottom: 8px; }
+  .bk-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .bk-row:last-child { border-bottom: 0; padding-bottom: 0; }
 
-  .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 6px; box-shadow: var(--shadow); z-index: 20; max-width: min(92vw, 420px); font-size: .95rem; }
+  .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: #1c2420; color: #f6f3ea; padding: 14px 20px; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.22); z-index: 60; max-width: min(92vw, 460px); font-size: .94rem; line-height: 1.5; }
+  @media (max-width: 720px) { .toast { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); } }
   .toast[hidden] { display: none; }
 
-  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
-  footer .link { background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; }
-  .warn { flex-basis: 100%; }
+  /* ---------- Modal / roster details ---------- */
+  .modal { position: fixed; inset: 0; z-index: 70; display: grid; place-items: end center; }
+  .modal[hidden] { display: none !important; }
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(18,24,21,.42); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .modal-sheet { position: relative; width: min(920px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; margin: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px 24px 16px 16px; box-shadow: var(--shadow-lg); padding: 10px 22px 22px; }
+  .modal-handle { width: 44px; height: 5px; border-radius: 999px; background: var(--line-strong); margin: 6px auto 10px; }
+  .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 6px 0 16px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  .modal-kicker { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .modal-head h2 { font-size: 2rem; margin-bottom: 4px; }
+  .modal-sub { color: var(--muted); font-size: .95rem; }
+  .modal-close { flex: 0 0 auto; }
+  .modal-body .svc-card { padding-top: 0; border-bottom: 0; }
+  @media (min-width: 900px) { .modal { place-items: center; } .modal-sheet { border-radius: 24px; max-height: calc(100vh - 48px); } .modal-handle { display: none; } }
+  @media (max-width: 720px) { .modal { place-items: end center; } .modal-sheet { width: 100vw; max-height: calc(100vh - 10px); margin: 0; border-radius: 22px 22px 0 0; padding: 8px 16px calc(18px + env(safe-area-inset-bottom, 0px)); } .modal-head h2 { font-size: 1.7rem; } }
 
-  @media (max-width: 640px) {
-    .panel { grid-template-columns: 1fr; margin-top: -36px; padding: 18px; }
-    .service { grid-template-columns: 1fr; gap: 16px; padding: 22px 0; }
-    .date { display: flex; gap: 10px; align-items: baseline; justify-content: flex-start; text-align: left; padding: 10px 14px; }
-    .date .day { font-size: 2.1rem; margin: 0; }
-    .team { grid-template-columns: 1fr; }
+  /* ---------- Roster admin ---------- */
+  .admin-layout { display: grid; gap: 18px; }
+  .admin-hero {
+    position: relative; overflow: hidden; padding: 24px 26px; border-radius: 22px;
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-2) 100%); color: var(--on-green);
+    box-shadow: var(--shadow-lg); border: 1px solid rgba(255,255,255,.12);
+  }
+  .admin-hero::after { content: ""; position: absolute; right: -50px; top: -70px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.16), transparent 70%); pointer-events: none; }
+  .admin-hero h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 6px 0 8px; }
+  .admin-hero p { color: rgba(246,243,234,.9); max-width: 72ch; line-height: 1.7; }
+  .admin-hero .hero-kicker { font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
+  .admin-hero .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.18); font-size: .78rem; font-weight: 700; }
+  .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #d6ad63; }
+
+  .admin-card { position: relative; background: linear-gradient(180deg, var(--surface), var(--surface-2)); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 24px; overflow: hidden; }
+  .admin-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--green-2)); opacity: .55; }
+  .admin-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .admin-card-head h3 { font-size: 1.55rem; margin: 0; }
+  .admin-card-head p { color: var(--muted); margin-top: 6px; max-width: 70ch; line-height: 1.65; }
+  .hint-chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: var(--green-soft); color: var(--green-2); border: 1px solid rgba(36,66,53,.14); font-size: .76rem; font-weight: 800; letter-spacing: .03em; white-space: nowrap; }
+  :root[data-theme="dark"] .hint-chip { color: #cfe3d5; }
+  .admin-card label { display: block; font-size: .78rem; font-weight: 800; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  .admin-card .hint { font-size: .82rem; color: var(--muted); margin-top: 6px; line-height: 1.55; }
+
+  .admin-section { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .admin-card-head + .admin-section { margin-top: 18px; padding-top: 0; border-top: 0; }
+  .admin-section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .section-title { display: flex; align-items: flex-start; gap: 11px; }
+  .section-title h4 { margin: 0; font-size: 1.08rem; font-family: Figtree, sans-serif; font-weight: 800; }
+  .section-title p { color: var(--muted); font-size: .86rem; margin-top: 4px; line-height: 1.5; max-width: 62ch; }
+  .step-badge { width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 11px; background: var(--green); color: var(--on-green); font-weight: 900; font-size: .85rem; box-shadow: 0 4px 12px rgba(28,36,32,.16); }
+
+  .admin-toolbar { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: end; }
+  .admin-toolbar .field { min-width: 240px; flex: 1 1 240px; }
+  .admin-meta-grid { display: grid; grid-template-columns: 1.1fr .8fr 1.6fr; gap: 14px; margin-top: 16px; padding: 16px; border-radius: 16px; background: var(--bg-alt); border: 1px solid var(--line); }
+
+  .progress-wrap { display: flex; align-items: center; gap: 12px; margin: 2px 0 14px; }
+  .progress-track { flex: 1; height: 8px; border-radius: 999px; background: var(--bg-alt); border: 1px solid var(--line); overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--green-2)); transition: width .25s ease; }
+  .progress-label { font-size: .8rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
+
+  .role-group + .role-group { margin-top: 16px; }
+  .role-group-title { font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .role-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .roster-row { display: grid; gap: 10px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 15px; transition: border-color .18s, box-shadow .18s, transform .18s; }
+  .roster-row:hover { border-color: var(--line-strong); box-shadow: var(--shadow); transform: translateY(-1px); }
+  .roster-row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .roster-role-label { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 800; color: var(--ink); }
+  .roster-role-label > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .role-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; min-height: 30px; padding: 6px 8px; border-radius: 999px; background: linear-gradient(135deg, var(--accent-soft), var(--green-soft)); color: var(--ink); font-size: .66rem; font-weight: 900; letter-spacing: .08em; text-align: center; }
+  .roster-field-row { display: grid; grid-template-columns: minmax(0, 1fr) 42px; gap: 8px; align-items: end; }
+  .roster-name-wrap { min-width: 0; }
+  .roster-name { width: 100%; font: inherit; font-size: 1rem; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-2); color: var(--ink); min-height: 46px; transition: border-color .2s, box-shadow .2s; }
+  .roster-name:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  select.roster-name { cursor: pointer; padding-right: 34px; }
+  .roster-custom { margin-top: 8px; }
+  .roster-status { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 5px 10px; border-radius: 999px; font-size: .72rem; font-weight: 800; text-align: center; white-space: nowrap; background: var(--bg-alt); color: var(--muted); border: 1px solid var(--line); }
+  .roster-status.filled { color: var(--green-2); background: var(--green-soft); border-color: rgba(36,66,53,.16); }
+  .roster-status.open { color: var(--accent); background: var(--accent-soft); border-color: rgba(138,101,34,.16); }
+  .roster-status.custom { color: var(--danger); background: var(--danger-soft); border-color: rgba(166,58,58,.18); }
+  .roster-clear { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); cursor: pointer; font-size: 1.25rem; line-height: 1; transition: all .18s; }
+  .roster-clear:hover { background: var(--danger-soft); color: var(--danger); border-color: rgba(166,58,58,.28); transform: rotate(90deg); }
+  .roster-toolbar { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+  .song-lines { display: grid; gap: 10px; }
+  .song-line { display: grid; grid-template-columns: 28px minmax(0, 1fr) 38px; gap: 10px; align-items: center; }
+  .song-line .n { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--green-soft); color: var(--green-2); font-size: .78rem; font-weight: 900; }
+  .song-remove { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; font-size: 1.1rem; }
+  .song-remove:hover { color: var(--danger); border-color: rgba(166,58,58,.3); background: var(--danger-soft); }
+  .song-add { justify-self: start; padding: 8px 14px; border-radius: 999px; border: 1px dashed var(--line-strong); background: transparent; color: var(--accent); font-weight: 800; cursor: pointer; }
+  .song-add:hover { background: var(--accent-soft); border-style: solid; }
+
+  .admin-actions { display: grid; gap: 12px; }
+  .action-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .action-row.secondary { padding-top: 14px; border-top: 1px dashed var(--line); }
+  .action-label { width: 100%; font-size: .7rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .admin-actions .btn { box-shadow: none; }
+  .admin-note { margin-top: 14px; padding: 13px 16px; border-radius: 13px; background: var(--bg-alt); border: 1px solid var(--line); color: var(--muted); font-size: .88rem; line-height: 1.65; display: flex; gap: 10px; align-items: flex-start; }
+  .admin-note::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-top: 8px; flex: 0 0 auto; }
+  .admin-note.warn::before { background: var(--danger); }
+  .admin-note.good::before { background: var(--green-2); }
+  .admin-note strong { color: var(--ink); }
+  .admin-note.warn { background: #fff8e8; border-color: #ecdcae; color: #6e5a20; }
+  .admin-note.good { background: var(--green-soft); border-color: rgba(36,66,53,.16); color: var(--green-2); }
+  :root[data-theme="dark"] .admin-note.warn { background: #2a2518; border-color: #4a4023; color: #eadca8; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .admin-note.warn { background: #2a2518; border-color: #4a4023; color: #eadca8; } }
+
+  .admin-lower { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .admin-service-list { display: grid; gap: 10px; margin-top: 14px; }
+  .admin-service-item { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; text-align: left; width: 100%; transition: all .18s; }
+  .admin-service-item:hover { border-color: var(--line-strong); background: var(--bg-alt); transform: translateY(-1px); }
+  .admin-service-item.active { border-color: rgba(36,66,53,.3); box-shadow: inset 0 0 0 1px rgba(36,66,53,.12); background: var(--green-soft); }
+  .admin-service-item .t { font-weight: 800; color: var(--ink); display: block; }
+  .admin-service-item .s { font-size: .85rem; color: var(--muted); display: block; margin-top: 3px; }
+  .admin-service-item .m { font-size: .78rem; font-weight: 800; color: var(--muted); white-space: nowrap; padding: 6px 10px; border-radius: 999px; background: var(--bg-alt); }
+  .local-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 13px 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .local-row .t { font-weight: 800; color: var(--ink); }
+  .local-row .s { font-size: .82rem; color: var(--muted); }
+  .local-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .admin-empty { padding: 22px; border: 1px dashed var(--line-strong); border-radius: 14px; color: var(--muted); text-align: center; background: var(--surface); }
+
+  @media (max-width: 1000px) { .admin-lower { grid-template-columns: 1fr; } .role-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .admin-meta-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 720px) {
+    .admin-card { padding: 18px 16px; }
+    .admin-hero { padding: 20px 18px; }
+    .admin-meta-grid { grid-template-columns: 1fr; }
+    .admin-service-item, .local-row { flex-direction: column; align-items: flex-start; }
+    .roster-row { padding: 12px; }
+    .hero-badges { gap: 6px; }
+    .hero-badge { font-size: .72rem; }
+  }
+  .roster-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .roster-slot { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); min-width: 0; }
+  .roster-slot.filled { background: linear-gradient(180deg, var(--surface), var(--bg-alt)); }
+  .roster-slot.open { border-style: dashed; }
+  .roster-slot.mine { background: var(--green-soft); border-color: rgba(36,66,53,.18); box-shadow: inset 0 0 0 1px rgba(36,66,53,.06); }
+  .slot-role { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .slot-name { display: block; font-size: .98rem; font-weight: 700; color: var(--ink); word-break: break-word; }
+  .slot-name.vacant { color: var(--muted); font-weight: 500; font-style: italic; }
+  .svc-card .svc-top { justify-content: space-between; align-items: flex-start; }
+  .svc-card .svc-top > div { min-width: 0; }
+  .svc-card-modal .roster-grid { margin-top: 16px; }
+  @media (max-width: 640px) { .roster-grid { grid-template-columns: 1fr; } }
+
+
+  footer { margin-top: 48px; padding: 22px 4px 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px 16px; }
+  footer .link { background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .warn { flex-basis: 100%; padding: 12px 14px; background: var(--accent-soft); border-radius: 10px; border: 1px solid rgba(138,101,34,.12); line-height: 1.6; }
+
+  @media (max-width: 900px) {
+    .panel { grid-template-columns: 1fr; margin-top: -28px; padding: 22px; }
+    .panel-note { max-width: none; }
+  }
+  @media (max-width: 720px) {
+    .hero { height: min(62vh, 480px); }
+    .topbar { padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px; }
+    .hero-text { padding: 0 18px 72px; }
+    .carousel-foot { padding: 0 18px; bottom: 18px; }
     .nav { display: none; }
+    .wrap { padding: 0 16px 56px; }
+    .service { grid-template-columns: 1fr; gap: 18px; padding: 22px; }
+    .date { display: flex; gap: 10px; align-items: baseline; justify-content: flex-start; text-align: left; padding: 12px 16px; }
+    .date .day { font-size: 2.2rem; margin: 0; }
+    .team { grid-template-columns: 1fr; gap: 0; }
     .caption { display: none; }
     .carousel-foot { justify-content: center; }
-    .tab { flex: 1; padding: 12px 8px; }
-    .cal-day { min-height: 62px; padding: 4px; }
-    .pill { font-size: .62rem; padding: 1px 6px; }
+
+    .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+    .nav-shell { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); top: auto; margin-top: 0; padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 10px 30px rgba(28,36,32,.16); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 50; }
+    :root[data-theme="dark"] .nav-shell { background: rgba(24,34,29,.94); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nav-shell { background: rgba(24,34,29,.94); box-shadow: 0 10px 30px rgba(0,0,0,.35); } }
+    .nav-mobile-bar { display: none; }
+    .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 0; padding: 0; border: 0; box-shadow: none; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; overflow: visible; }
+    .tab { min-width: 0; width: 100%; flex-direction: column; justify-content: center; align-items: center; gap: 5px; padding: 10px 4px 8px; font-size: .68rem; line-height: 1.15; white-space: normal; text-align: center; border-radius: 14px; min-height: 62px; }
+    .tab-icon { width: 20px; height: 20px; }
+    .tab-label { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .tab[aria-selected="true"] { box-shadow: inset 0 0 0 1px rgba(36,66,53,.1); }
+
+    .cal-day { min-height: 68px; padding: 6px 4px; }
+    .pill { font-size: .6rem; padding: 3px 5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .theme-toggle .label { display: none; }
+    .theme-toggle { padding: 10px; width: 44px; justify-content: center; }
+    .service-title { align-items: flex-start; }
   }
-  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+  @media (max-width: 420px) {
+    .brand .wordmark { font-size: 1.25rem; }
+    .brand { padding: 7px 14px 7px 8px; }
+    .hero h1 { font-size: 2.5rem; }
+    .cal-dow { font-size: .65rem; padding: 10px 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+  .upd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; margin: 18px 0; }
+  .upd-grid .wide { grid-column: 1 / -1; }
+  .upd-grid label, .upd-box label { display: block; font-size: .82rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; letter-spacing: .03em; text-transform: uppercase; }
+  .upd-in { width: 100%; font: inherit; font-size: .98rem; padding: 13px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-2); color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+  .upd-in:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  textarea.upd-in { min-height: 340px; line-height: 1.65; resize: vertical; }
+  .upd-status { margin: 0 0 10px; font-size: .92rem; font-weight: 600; }
+  .upd-status.ok { color: var(--green-2); } .upd-status.warn { color: var(--accent); }
+  .upd-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .upd-box { margin-top: 20px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  .upd-box summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+  @media (max-width: 640px) { .upd-grid { grid-template-columns: 1fr; } }
+  .range-box { margin: 18px 0 0; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; box-shadow: var(--shadow); }
+  .range-box p { margin: 0; flex: 1 1 240px; font-size: .94rem; line-height: 1.7; }
+  .range-box .live { color: var(--accent); font-weight: 700; }
+  .song-key { margin: 4px 0 0; font-size: .9rem; }
+  .song-key.fit { color: var(--green-2); font-weight: 600; }
+  .metro-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--line-strong); vertical-align: middle; transition: background .06s, transform .06s; }
+  .metro-dot.on { background: var(--accent); transform: scale(1.05); }
+  .metro-dot.accent { background: var(--green-2); transform: scale(1.15); }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to schedule</a>
 
 <header class="hero" id="hero" role="region" aria-roledescription="carousel" aria-label="Worship team photos" tabindex="0">
   <div id="slides"></div>
@@ -213,11 +493,18 @@
       <img id="logo" alt="Victory" hidden>
       <span class="wordmark" id="wordmark" hidden>Victory Tacloban</span>
     </a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle color theme">
+      <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+      </svg>
+      <span class="label" id="theme-label">Dark mode</span>
+    </button>
   </div>
 
   <div class="hero-text">
+    <p class="eyebrow">Victory Tacloban</p>
     <h1>Worship team schedules</h1>
-    <p class="sub">Choose your name to see when you serve, who you are serving with, and the setlist for each service.</p>
+    <p class="sub">Choose your name to see when you serve, who you are serving with, and the setlist for each event.</p>
   </div>
 
   <button class="nav prev" id="prev" type="button" aria-label="Previous photo">
@@ -232,7 +519,7 @@
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main-content">
   <section class="panel" aria-labelledby="pick-label">
     <div>
       <label id="pick-label" for="name">Your name</label>
@@ -243,9 +530,37 @@
     <p class="panel-note">Names and schedules come straight from the team Google Sheet. Contact your team admin for swaps.</p>
   </section>
 
-  <div class="tabs" role="tablist" aria-label="Views">
-    <button class="tab" role="tab" id="tab-schedule" data-view="schedule" aria-selected="true" aria-controls="view">My Sunday schedule</button>
-    <button class="tab" role="tab" id="tab-calendar" data-view="calendar" aria-selected="false" aria-controls="view">Calendar</button>
+  <div id="range" class="range-box"></div>
+
+  <div class="nav-shell" id="nav-shell">
+    <div class="nav-mobile-bar">
+      <div class="nav-mobile-meta">
+        <span class="nav-mobile-kicker">Section</span>
+        <span class="nav-mobile-title" id="nav-current">My Schedule</span>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-tabs">
+        <span class="nav-toggle-label" id="nav-toggle-label">Menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Views" id="main-tabs">
+      <button class="tab" role="tab" id="tab-schedule" data-view="schedule" aria-selected="true" aria-controls="view">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 3v3M16 3v3M4 9h16M5 6h14a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1Z"/></svg>
+        <span class="tab-label">My Schedule</span>
+      </button>
+      <button class="tab" role="tab" id="tab-youth" data-view="youth" aria-selected="false" aria-controls="view">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M16 21v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="3.2"/><path d="M22 21v-1a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="tab-label">Campus</span>
+      </button>
+      <button class="tab" role="tab" id="tab-calendar" data-view="calendar" aria-selected="false" aria-controls="view">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        <span class="tab-label">Calendar</span>
+      </button>
+      <button class="tab" role="tab" id="tab-admin" data-view="admin" aria-selected="false" aria-controls="view">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 4.5 6.5V11c0 4.5 3.2 7.7 7.5 9 4.3-1.3 7.5-4.5 7.5-9V6.5L12 3Z"/><path d="m9 12 2 2 4-5"/></svg>
+        <span class="tab-label">Admin</span>
+      </button>
+    </div>
   </div>
 
   <section id="view" role="tabpanel" aria-live="polite"></section>
@@ -259,6 +574,22 @@
 
 <div class="toast" id="toast" role="status" hidden></div>
 
+<div class="modal" id="service-modal" hidden>
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <div>
+        <p class="modal-kicker" id="modal-kicker">Service details</p>
+        <h2 id="modal-title">Roster details</h2>
+        <p class="modal-sub" id="modal-sub"></p>
+      </div>
+      <button class="btn ghost small modal-close" id="modal-close" type="button" aria-label="Close details">Close</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
 <script>
 /* =========================================================
    SETTINGS: the only things you should need to edit
@@ -267,11 +598,26 @@ const CONFIG = {
   SHEET_ID: '16w_Q_p5nbqkgKu75P6p5nUOl6HGxOmzf5JID2g9TwkU',
   LINEUP_TAB: 'Lineup',
   ROSTER_TAB: 'Roster',
+  // Optional. One row per song: Song, Key, BPM, Time Sig, YouTube, Chart, Notes. Titles must match the Lineup tab's Song columns.
+  SONGS_TAB: 'Song Library',
   // Paste the Apps Script web app URL here to switch on booking (see Code.gs).
   APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwUkqlcyxHJ7X-jHo5A9WjfRTuIxKBZh7moejsGTF6_K52uLuOd8llvPD7miYV4OZPs/exec',
   // Put your Victory logo file next to this page, or paste a full image URL.
   LOGO_URL: 'victory-logo.jpg',
+  // Optional. Paste your team's shared Spotify playlist link (open.spotify.com/playlist/...) to show a "Driving mode" button above every setlist.
+  SPOTIFY_PLAYLIST_URL: '',
+  // Optional "Links" tab: one row per Sunday with its date and that week's Spotify playlist link. The Driving mode button uses it until that day is over.
+  LINKS_TAB: 'Links',
   REFRESH_MS: 60000,
+  // "Add to calendar" settings. The Lineup sheet only has a start time, so the event length is a default.
+  CAL_DURATION_MIN: 120,
+  // Phone reminders, in minutes before the start. 1440 = 1 day, 120 = 2 hours.
+  CAL_REMINDERS_MIN: [1440, 120],
+  // Shown as the event location in the calendar. Leave '' to omit.
+  CAL_LOCATION: 'Victory Tacloban',
+  // Set to true AFTER you add CalendarFeed.gs to your Apps Script (see the setup steps at the top of that file).
+  // Shows "Subscribe to my calendar": a calendar that updates itself whenever the sheet changes.
+  CAL_FEED: false,
   // Only for spelling differences between the Lineup tab and the Roster tab, e.g. { "Kiko Nierras": "Francis 'Jorge' Nierras" }
   // Who is on the team is always read from the Roster tab, never from here.
   ALIASES: {}
@@ -283,6 +629,7 @@ const SLIDES = [
 ];
 
 const ROLE_ORDER = ['vx', 'bv1', 'bv2', 'eg', 'ag', 'dr', 'kb', 'bb'];
+const SHEET_ROLE_ORDER = ['eg', 'ag', 'dr', 'kb', 'bb', 'vx', 'bv1', 'bv2'];
 const ROLE_LABEL = {
   vx: 'Worship Leader', bv1: 'Back-up Vocals 1', bv2: 'Back-up Vocals 2',
   eg: 'Electric Guitar', ag: 'Acoustic Guitar', dr: 'Drums', kb: 'Keyboard', bb: 'Bass Guitar'
@@ -383,7 +730,7 @@ function parseLineup(rows) {
 }
 
 function parseRoster(rows) {
-  let nameCol = 0, start = 0, aliasCols = null, found = false;
+  let nameCol = 0, start = 0, aliasCols = null, rosterCols = null, found = false;
   for (let i = 0; i < Math.min(rows.length, 10) && !found; i++) {
     const j = rows[i].findIndex(c => /^(full\s*)?name$/i.test(c.trim()));
     if (j >= 0) {
@@ -391,15 +738,26 @@ function parseRoster(rows) {
       aliasCols = rows[i].map((c, k) => (k !== j && /nick|alias|short|display|call|also|goes\s*by/i.test(c) ? k : -1)).filter(k => k >= 0);
     }
   }
-  if (!found && rows[0] && /name|roster|member|team/i.test(rows[0][0] || '')) start = 1;
+  if (!found) {
+    const roleHeader = /^(worship\s*leader|back-?\s*up\s*(vx|vocals?)(\s*\d+)?|electric\s*guitar|acoustic\s*guitar|drums?|keyboard|keys|bass(\s*guitar)?)$/i;
+    for (let i = 0; i < Math.min(rows.length, 10); i++) {
+      const cols = rows[i].map((c, k) => roleHeader.test(c.trim()) ? k : -1).filter(k => k >= 0);
+      if (cols.length >= 2) { rosterCols = cols; start = i + 1; break; }
+    }
+  }
+  if (!found && !rosterCols && rows[0] && /name|roster|member|team/i.test(rows[0][0] || '')) start = 1;
   const people = [], seen = new Set();
   rows.slice(start).forEach(r => {
-    const name = String(r[nameCol] || '').trim();
-    if (!name || seen.has(normName(name))) return;
-    seen.add(normName(name));
-    const aliases = (aliasCols || r.map((_, k) => k).filter(k => k !== nameCol))
-      .map(k => String(r[k] || '').trim()).filter(a => a && a.length < 40);
-    people.push({ name, aliases });
+    const names = rosterCols
+      ? rosterCols.map(k => String(r[k] || '').trim()).filter(Boolean)
+      : [String(r[nameCol] || '').trim()];
+    names.forEach(name => {
+      if (!name || seen.has(normName(name))) return;
+      seen.add(normName(name));
+      const aliases = rosterCols ? [] : (aliasCols || r.map((_, k) => k).filter(k => k !== nameCol))
+        .map(k => String(r[k] || '').trim()).filter(a => a && a.length < 40);
+      people.push({ name, aliases });
+    });
   });
   people.sort((a, b) => a.name.localeCompare(b.name));
   return people;
@@ -421,7 +779,46 @@ function makeMatcher(roster, aliasMap) {
   };
 }
 
-function buildServices(lineup, roster, aliasMap) {
+function parseSongLibrary(rows) {
+  const lib = new Map();
+  const hi = rows.findIndex(r => r.some(c => /^song(\s*title)?$/i.test(c.trim())));
+  if (hi < 0) return lib;
+  const col = {};
+  rows[hi].forEach((raw, j) => {
+    const c = raw.trim();
+    if (/^song(\s*title)?$/i.test(c)) col.title = j;
+    else if (/^key$/i.test(c)) col.key = j;
+    else if (/play|team\s*key|key\s*we/i.test(c)) col.playKey = j;
+    else if (/leader/i.test(c)) col.leaderKeys = j;
+    else if (/^low(\s*note)?$/i.test(c)) col.low = j;
+    else if (/^high(\s*note)?$/i.test(c)) col.high = j;
+    else if (/^(bpm|tempo)$/i.test(c)) col.bpm = j;
+    else if (/time\s*sig/i.test(c)) col.timeSig = j;
+    else if (/youtube|video/i.test(c)) col.youtube = j;
+    else if (/chart|pdf/i.test(c)) col.chart = j;
+    else if (/notes|arrangement/i.test(c)) col.notes = j;
+  });
+  rows.slice(hi + 1).forEach(r => {
+    const cell = k => (k == null ? '' : String(r[k] || '').trim());
+    const title = cell(col.title);
+    if (!title) return;
+    lib.set(normName(title), { key: cell(col.key), playKey: cell(col.playKey), leaderKeys: cell(col.leaderKeys), low: cell(col.low), high: cell(col.high), bpm: cell(col.bpm), timeSig: cell(col.timeSig), youtube: cell(col.youtube), chart: cell(col.chart), notes: cell(col.notes) });
+  });
+  return lib;
+}
+
+// Lineup cells read "Title by Artist", so fall back to the title alone when the full text is not in the library.
+function songDetails(text, library) {
+  const info = library.get(normName(text)) || library.get(normName(text.split(/\s+by\s+/i)[0])) || {};
+  const song = { title: text, ...info };
+  // Song Library is optional: when a song has no YouTube / chart link there, build a search link from the lineup text.
+  const q = text.replace(/\s+by\s+/i, ' ').trim();
+  if (!song.youtube) { song.youtube = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q); song.youtubeAuto = true; }
+  if (!song.chart) { song.chart = 'https://www.google.com/search?q=' + encodeURIComponent(q + ' chords'); song.chartAuto = true; }
+  return song;
+}
+
+function buildServices(lineup, roster, aliasMap, library = new Map()) {
   const match = makeMatcher(roster, aliasMap);
   const unmatched = new Set();
   const services = lineup.map(s => {
@@ -432,9 +829,19 @@ function buildServices(lineup, roster, aliasMap) {
       if (raw && !person) unmatched.add(raw);
       team[k] = { raw, person };
     });
-    return { date: s.date, time: s.time, label: s.label, songs: s.songs, team };
+    return { date: s.date, time: s.time, label: s.label, songs: s.songs.map(t => songDetails(t, library)), team };
   });
   return { services, unmatched: [...unmatched].sort() };
+}
+function parseLinks(rows) {
+  const out = new Map();
+  rows.forEach(r => {
+    const cells = r.map(c => String(c || '').trim());
+    const url = cells.find(c => /^https:\/\/open\.spotify\.com\//.test(c));
+    if (!url) return;
+    for (const c of cells) { if (c === url) continue; const d = parseDateText(c); if (d) { out.set(d, url); break; } }
+  });
+  return out;
 }
 // </parse>
 
@@ -484,10 +891,23 @@ const state = {
 };
 
 const todayISO = () => { const n = new Date(); return isoOf(n.getFullYear(), n.getMonth() + 1, n.getDate()); };
-const dateOf = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
-const fmtTime = hhmm => { const [h, m] = hhmm.split(':').map(Number); return `${h % 12 || 12}:${pad(m)} ${h >= 12 ? 'PM' : 'AM'}`; };
-const fmtLong = iso => dateOf(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-const fmtWeekday = iso => dateOf(iso).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+const validISODate = iso => /^\d{4}-\d{2}-\d{2}/.test(String(iso || ''));
+const dateOf = iso => {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(NaN);
+};
+const fmtTime = hhmm => {
+  const m = String(hhmm || '').match(/^(\d{1,2}):(\d{2})/);
+  if (!m) return '';
+  const h = Number(m[1]), min = Number(m[2]);
+  return `${h % 12 || 12}:${pad(min)} ${h >= 12 ? 'PM' : 'AM'}`;
+};
+const fmtLong = iso => validISODate(iso)
+  ? dateOf(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+  : 'Date not set';
+const fmtWeekday = iso => validISODate(iso)
+  ? dateOf(iso).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+  : 'Earlier service';
 const hasTeam = svc => ROLE_ORDER.some(k => svc.team[k].raw);
 const rolesOf = (svc, person) => ROLE_ORDER.filter(k => svc.team[k].person === person);
 const myBookings = person => state.bookings.filter(b => b.name === person);
@@ -521,10 +941,18 @@ function toast(msg) {
    ========================================================= */
 async function loadAll(manual) {
   try {
-    const [lineupRows, rosterRows] = await Promise.all([fetchTab(CONFIG.LINEUP_TAB), fetchTab(CONFIG.ROSTER_TAB)]);
+    const [lineupRows, rosterRows, songRows, linkRows] = await Promise.all([
+      fetchTab(CONFIG.LINEUP_TAB), fetchTab(CONFIG.ROSTER_TAB),
+      fetchTab(CONFIG.SONGS_TAB).catch(() => []),
+      fetchTab(CONFIG.LINKS_TAB).catch(() => [])
+    ]);
     const roster = parseRoster(rosterRows);
     if (!roster.length) throw new Error('The Roster tab has no names');
-    const { services, unmatched } = buildServices(parseLineup(lineupRows), roster, CONFIG.ALIASES);
+    const { services, unmatched } = buildServices(parseLineup(lineupRows), roster, CONFIG.ALIASES, parseSongLibrary(songRows));
+    const weekLinks = parseLinks(linkRows);
+    const merged = mergeLocalDrafts(services, roster, parseSongLibrary(songRows));
+    services.splice(0, services.length, ...merged);
+    services.forEach(sv => { sv.spotify = weekLinks.get(sv.date) || ''; });
     let bookings = state.bookings;
     if (bookingEnabled()) {
       try { const res = await api({ action: 'list' }); if (res && res.ok) bookings = res.bookings; }
@@ -557,21 +985,24 @@ async function loadAll(manual) {
 /* =========================================================
    RENDER
    ========================================================= */
-function render() { renderPicker(); renderTabs(); renderView(); renderFooter(); }
+function render() { renderPicker(); renderRange(); renderTabs(); renderView(); renderFooter(); }
 
 function renderPicker() {
   const sel = $('name');
   const want = state.selected;
   sel.innerHTML = '';
   sel.appendChild(el('option', { value: '' }, state.status === 'loading' ? 'Loading names…' : 'Choose your name'));
-  sel.appendChild(el('option', { value: ALL }, 'All Upcoming Sundays'));
+  sel.appendChild(el('option', { value: ALL }, 'All Upcoming Events'));
   state.roster.forEach(p => sel.appendChild(el('option', { value: p.name }, p.name)));
   sel.value = want;
   if (sel.value !== want) sel.value = '';
 }
 
 function renderTabs() {
+  const labels = { schedule: 'My Schedule', youth: 'Campus Schedule', calendar: 'Calendar', admin: 'Admin / Roster' };
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === state.view)));
+  const current = $('nav-current');
+  if (current) current.textContent = labels[state.view] || 'My Schedule';
 }
 
 function renderFooter() {
@@ -598,31 +1029,615 @@ function renderView() {
     ));
     return;
   }
-  if (state.view === 'calendar') renderCalendar(v); else renderSchedule(v);
+  const wk = weekParam();
+  if (wk) { renderWeek(v, wk); return; }
+  if (state.view === 'calendar') renderCalendar(v);
+  else if (state.view === 'admin') renderAdmin(v);
+  else if (state.view === 'update') renderUpdate(v);
+  else if (state.view === 'youth') renderYouthService(v);
+  else renderSchedule(v);
 }
 
+/* ---------- Keys, capo and vocal range ---------- */
+const NOTE_NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+const NOTE_IDX = { C: 0, 'B#': 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, Fb: 4, F: 5, 'E#': 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11, Cb: 11 };
+function parseKey(k) {
+  const m = String(k || '').trim().match(/^([A-Ga-g][#b♯♭]?)\s*(m|min|minor)?$/);
+  if (!m) return null;
+  const r = m[1][0].toUpperCase() + m[1].slice(1).replace('♯', '#').replace('♭', 'b');
+  return r in NOTE_IDX ? { root: NOTE_IDX[r], minor: !!m[2] } : null;
+}
+const keyName = (root, minor) => NOTE_NAMES[((root % 12) + 12) % 12] + (minor ? 'm' : '');
+function parseNote(n) {
+  const m = String(n || '').trim().match(/^([A-Ga-g][#b♯♭]?)(-?\d)$/);
+  if (!m) return null;
+  const r = m[1][0].toUpperCase() + m[1].slice(1).replace('♯', '#').replace('♭', 'b');
+  return r in NOTE_IDX ? (Number(m[2]) + 1) * 12 + NOTE_IDX[r] : null;
+}
+const noteLabel = midi => NOTE_NAMES[midi % 12] + (Math.floor(midi / 12) - 1);
+
+// Easiest open shapes: lowest capo (0-7) that lands on G, C, D, A or E (Em, Am, Dm for minor keys).
+function capoText(k) {
+  const p = parseKey(k);
+  if (!p) return '';
+  let best = null;
+  (p.minor ? ['E', 'A', 'D'] : ['G', 'C', 'D', 'A', 'E']).forEach(sh => {
+    const c = (p.root - NOTE_IDX[sh] + 12) % 12;
+    if (c <= 7 && (!best || c < best.capo)) best = { capo: c, shape: sh + (p.minor ? 'm' : '') };
+  });
+  return best ? (best.capo ? ` · Capo ${best.capo}, play ${best.shape} shapes` : ` · No capo (${best.shape} shapes)`) : '';
+}
+
+// "Roni: G, Hannah: A" -> the entry for this service's worship leader.
+function leaderKey(song, svc) {
+  const who = svc && svc.team && svc.team.vx && svc.team.vx.person;
+  if (!who || !song.leaderKeys) return null;
+  for (const part of song.leaderKeys.split(/[,;\n]/)) {
+    const [n, k] = part.split(':').map(x => x.trim());
+    if (n && k && normName(who).includes(normName(n))) return { name: who, key: k };
+  }
+  return null;
+}
+
+const myRange = () => { const [low, high] = lsGet('worship-range').split(',').map(Number); return low && high ? { low, high } : null; };
+// Song Low/High = melody range in the original key. Pick the key closest to the original that fits the singer's range.
+function fitKey(song, range) {
+  const o = parseKey(song.key), lo = parseNote(song.low), hi = parseNote(song.high);
+  if (!range || !o || lo == null || hi == null) return null;
+  const min = range.low - lo, max = range.high - hi;
+  if (min > max) return { tooWide: true };
+  const shift = Math.max(min, Math.min(max, 0));
+  return { shift, key: keyName(o.root + shift, o.minor) };
+}
+
+function detectPitch(buf, sr) {
+  let c0 = 0;
+  for (let i = 0; i < buf.length; i++) c0 += buf[i] * buf[i];
+  if (Math.sqrt(c0 / buf.length) < 0.01) return -1;
+  const minLag = Math.floor(sr / 1000), maxLag = Math.floor(sr / 70), c = new Float32Array(maxLag + 2);
+  let max = 0;
+  for (let lag = minLag; lag <= maxLag + 1; lag++) {
+    let sum = 0;
+    for (let i = 0; i < buf.length - lag; i++) sum += buf[i] * buf[i + lag];
+    c[lag] = sum;
+    if (lag <= maxLag && sum > max) max = sum;
+  }
+  if (max / c0 < 0.45) return -1;
+  for (let lag = minLag + 1; lag <= maxLag; lag++) {
+    if (c[lag] > 0.9 * max && c[lag] >= c[lag - 1] && c[lag] >= c[lag + 1]) {
+      const a = c[lag - 1], b = c[lag], d = c[lag + 1];
+      return sr / (lag + (a - d) / (2 * (a - 2 * b + d) || 1));
+    }
+  }
+  return -1;
+}
+
+// Resolves with a MIDI note once the singer has held one steady pitch for ~0.8s.
+function listenForNote(onLive) {
+  let stop = () => {};
+  const promise = new Promise(async (resolve, reject) => {
+    let stream, ctx, timer;
+    stop = () => { clearInterval(timer); stream && stream.getTracks().forEach(t => t.stop()); ctx && ctx.close(); };
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const an = ctx.createAnalyser(); an.fftSize = 2048;
+      ctx.createMediaStreamSource(stream).connect(an);
+      const buf = new Float32Array(an.fftSize), hist = [], t0 = Date.now();
+      timer = setInterval(() => {
+        an.getFloatTimeDomainData(buf);
+        const f = detectPitch(buf, ctx.sampleRate);
+        if (f < 0) { hist.length = 0; onLive(''); }
+        else {
+          const m = 69 + 12 * Math.log2(f / 440);
+          hist.push(m); if (hist.length > 20) hist.shift();
+          onLive(noteLabel(Math.round(m)));
+          const med = [...hist].sort((x, y) => x - y)[hist.length >> 1];
+          if (hist.length === 20 && hist.every(v => Math.abs(v - med) < 0.7)) { stop(); resolve(Math.round(med)); }
+        }
+        if (Date.now() - t0 > 15000) { stop(); reject(new Error('timeout')); }
+      }, 40);
+    } catch (e) { stop(); reject(e); }
+  });
+  return { promise, cancel: () => stop() };
+}
+
+const rangeUI = { step: '', live: '', msg: '', low: null, cancel: null };
+async function measureRange() {
+  try {
+    for (const step of ['low', 'high']) {
+      rangeUI.step = step; rangeUI.live = ''; renderRange();
+      const l = listenForNote(n => { rangeUI.live = n; const e = $('range-live'); if (e) e.textContent = n || '…'; });
+      rangeUI.cancel = l.cancel;
+      const note = await l.promise;
+      if (step === 'low') rangeUI.low = note;
+      else if (note - rangeUI.low < 7) throw new Error('narrow');
+      else lsSet('worship-range', rangeUI.low + ',' + note);
+    }
+    rangeUI.msg = '';
+  } catch (e) {
+    rangeUI.msg = e.message === 'narrow' ? 'Those notes are too close together. Try again, going lower and higher.'
+      : e.message === 'timeout' ? 'Did not hear a steady note. Try again a little closer to the mic.'
+      : e.name === 'NotAllowedError' ? 'Microphone access was blocked. Allow it in your browser settings and try again.'
+      : rangeUI.step ? '' : 'Could not use the microphone on this device.';
+  }
+  rangeUI.step = ''; rangeUI.cancel = null; renderRange(); renderView();
+}
+
+function renderRange() {
+  const box = $('range');
+  if (!box) return;
+  const r = myRange();
+  const say = (...k) => el('p', null, ...k);
+  const nodes = rangeUI.step
+    ? [say(rangeUI.step === 'low' ? 'Sing and hold your LOWEST comfortable note. ' : 'Now sing and hold your HIGHEST comfortable note (no straining). ', el('span', { class: 'live', id: 'range-live' }, rangeUI.live || '…')),
+       el('button', { class: 'btn ghost small', type: 'button', onclick: () => { rangeUI.cancel && rangeUI.cancel(); } }, 'Cancel')]
+    : r
+      ? [say(el('strong', null, 'Your vocal range: '), `${noteLabel(r.low)} to ${noteLabel(r.high)}. Songs with a melody range in the library show the key that fits you.`), rangeUI.msg && say(rangeUI.msg),
+         el('button', { class: 'btn ghost small', type: 'button', onclick: measureRange }, 'Measure again'),
+         el('button', { class: 'btn ghost small', type: 'button', onclick: () => { lsSet('worship-range', ''); renderRange(); renderView(); } }, 'Clear')]
+      : [say(el('strong', null, 'Find your key. '), 'Sing your lowest, then your highest comfortable note into your phone mic. It stays on your device.'), rangeUI.msg && say(rangeUI.msg),
+         el('button', { class: 'btn small', type: 'button', onclick: measureRange }, 'Find my vocal range')];
+  box.replaceChildren(...nodes.filter(Boolean));
+}
+
+
+// ---- Key from a sung phrase: pitch-class histogram vs Krumhansl-Schmuckler key profiles ----
+const KS_MAJ = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88];
+const KS_MIN = [6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17];
+function rankKeys(w) {
+  const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const corr = (a, b) => {
+    const ma = mean(a), mb = mean(b); let n = 0, da = 0, db = 0;
+    a.forEach((v, i) => { n += (v - ma) * (b[i] - mb); da += (v - ma) ** 2; db += (b[i] - mb) ** 2; });
+    return n / Math.sqrt(da * db || 1);
+  };
+  const out = [];
+  for (let r = 0; r < 12; r++) {
+    const rot = pr => Array.from({ length: 12 }, (_, i) => pr[(i - r + 12) % 12]);
+    out.push({ root: r, minor: false, score: corr(w, rot(KS_MAJ)) }, { root: r, minor: true, score: corr(w, rot(KS_MIN)) });
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+function phraseToKey(vals) {
+  if (vals.length < 25) throw new Error('short');
+  const dev = vals.map(m => m - Math.round(m)).sort((a, b) => a - b)[vals.length >> 1]; // singer's tuning offset
+  const w = new Array(12).fill(0);
+  vals.forEach(m => { w[((Math.round(m - dev) % 12) + 12) % 12]++; });
+  if (w.filter(x => x > vals.length * 0.04).length < 4) throw new Error('few');
+  const [a, b] = rankKeys(w);
+  return { key: keyName(a.root, a.minor), alt: a.score - b.score < 0.05 ? keyName(b.root, b.minor) : '', root: a.root, minor: a.minor };
+}
+
+function listenForPhrase(onLive) {
+  let stop = () => {}, finish = () => {}, fail = () => {};
+  const promise = new Promise(async (resolve, reject) => {
+    let stream, ctx, timer; const vals = [], recent = [];
+    stop = () => { clearInterval(timer); stream && stream.getTracks().forEach(t => t.stop()); ctx && ctx.close(); };
+    finish = () => { stop(); resolve(vals); };
+    fail = () => { stop(); reject(new Error('cancel')); };
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const an = ctx.createAnalyser(); an.fftSize = 2048;
+      ctx.createMediaStreamSource(stream).connect(an);
+      const buf = new Float32Array(an.fftSize), t0 = Date.now();
+      timer = setInterval(() => {
+        an.getFloatTimeDomainData(buf);
+        const f = detectPitch(buf, ctx.sampleRate);
+        if (f < 0) { recent.length = 0; onLive(''); }
+        else {
+          const m = 69 + 12 * Math.log2(f / 440);
+          recent.push(m); if (recent.length > 3) recent.shift();
+          onLive(noteLabel(Math.round(m)));
+          if (recent.length === 3 && Math.max(...recent) - Math.min(...recent) < 0.6) vals.push(m);
+        }
+        if (Date.now() - t0 > 25000) finish();
+      }, 40);
+    } catch (e) { stop(); reject(e); }
+  });
+  return { promise, done: () => finish(), cancel: () => fail() };
+}
+
+const phraseUI = { title: '', msg: '', msgTitle: '', l: null };
+const phraseKey = song => { try { return JSON.parse(lsGet('worship-phrase:' + normName(song.title))); } catch (e) { return null; } };
+async function startPhrase(song) {
+  phraseUI.title = song.title; phraseUI.msg = '';
+  const l = phraseUI.l = listenForPhrase(n => { const e = $('phrase-live'); if (e) e.textContent = n || '…'; });
+  renderView();
+  try {
+    const r = phraseToKey(await l.promise);
+    lsSet('worship-phrase:' + normName(song.title), JSON.stringify(r));
+  } catch (e) {
+    phraseUI.msgTitle = song.title;
+    phraseUI.msg = e.message === 'cancel' ? '' : e.message === 'short' ? 'Not enough singing heard. Sing a full line (about 10 seconds), then tap Done.'
+      : e.message === 'few' ? 'Too few different notes heard. Sing a longer phrase, like a whole chorus line.'
+      : e.name === 'NotAllowedError' ? 'Microphone access was blocked. Allow it in your browser settings.' : 'Could not use the microphone on this device.';
+  }
+  phraseUI.title = ''; phraseUI.l = null; renderView();
+}
+function phraseLines(song) {
+  if (phraseUI.title === song.title) {
+    return [el('p', { class: 'song-key' }, 'Listening. Sing a line of this song in the key that feels right: ', el('span', { class: 'live', id: 'phrase-live' }, '…')),
+      el('p', { class: 'song-links' }, el('button', { class: 'btn small', type: 'button', onclick: () => phraseUI.l.done() }, 'Done'),
+        el('button', { class: 'btn ghost small', type: 'button', onclick: () => phraseUI.l.cancel() }, 'Cancel'))];
+  }
+  const r = phraseKey(song), o = parseKey(song.key);
+  let line = null;
+  if (r) {
+    let d = o && o.minor === r.minor ? (r.root - o.root + 12) % 12 : null;
+    if (d > 6) d -= 12;
+    line = el('p', { class: 'song-key fit' }, `You sing it in ${r.key}`, r.alt ? ` (could also be ${r.alt})` : '',
+      d === 0 ? ' · original key' : d != null ? ` · ${d > 0 ? '+' : ''}${d} semitones from original` : '', capoText(r.key));
+  }
+  return [line, phraseUI.msgTitle === song.title && phraseUI.msg ? el('p', { class: 'song-key' }, phraseUI.msg) : null,
+    el('p', { class: 'song-links' }, el('button', { class: 'btn ghost small', type: 'button', onclick: () => startPhrase(song) }, r ? 'Sing again' : 'Sing a phrase to find your key'))].filter(Boolean);
+}
+
+/* ---------- Metronome ---------- */
+const metro = { ctx: null, timer: null, id: '', bpm: 0, bar: 4, next: 0, beat: 0 };
+// "4/4" -> 4 clicks per bar; compound meters (6/8, 9/8, 12/8) click the dotted-quarter pulse. Anything else -> 4.
+function barBeats(sig) {
+  const m = String(sig || '').match(/^(\d+)\s*\/\s*(\d+)$/);
+  if (!m) return 4;
+  const n = Number(m[1]);
+  return Number(m[2]) === 8 && n % 3 === 0 && n > 3 ? n / 3 : n;
+}
+function metroStop() {
+  clearInterval(metro.timer); metro.timer = null; metro.id = '';
+  if (metro.ctx) { metro.ctx.close(); metro.ctx = null; }
+}
+function metroTick() {
+  const c = metro.ctx;
+  while (c && metro.next < c.currentTime + 0.12) {
+    const accent = metro.beat % metro.bar === 0, at = metro.next;
+    const o = c.createOscillator(), g = c.createGain();
+    o.frequency.value = accent ? 1200 : 800;
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(0.7, at + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.05);
+    o.connect(g); g.connect(c.destination); o.start(at); o.stop(at + 0.06);
+    setTimeout(() => {
+      const d = $('metro-dot'); if (!d) return;
+      d.className = 'metro-dot ' + (accent ? 'accent' : 'on');
+      setTimeout(() => { d.className = 'metro-dot'; }, 90);
+    }, Math.max(0, (at - c.currentTime) * 1000));
+    metro.next += 60 / metro.bpm; metro.beat++;
+  }
+}
+// Starting tempo: the sheet's BPM, else the last tempo set on this device for the song, else 72.
+const bpmKey = song => 'worship-bpm:' + normName(song.title);
+const startBpm = song => { const sheet = parseFloat(song.bpm), saved = parseFloat(lsGet(bpmKey(song))); return sheet >= 30 && sheet <= 300 ? (saved >= 30 && saved <= 300 ? saved : sheet) : (saved >= 30 && saved <= 300 ? saved : 72); };
+function metroStart(id, song) {
+  metroStop();
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  const c = metro.ctx = new Ctx();
+  if (c.state === 'suspended') c.resume();
+  Object.assign(metro, { id, song, taps: [], bpm: startBpm(song), bar: barBeats(song.timeSig), beat: 0, next: c.currentTime + 0.1 });
+  metro.timer = setInterval(metroTick, 25);
+  renderView();
+}
+function metroSet(bpm) {
+  metro.bpm = Math.max(30, Math.min(300, bpm));
+  lsSet(bpmKey(metro.song), String(Math.round(metro.bpm)));
+  const e = $('metro-bpm'); if (e) e.textContent = Math.round(metro.bpm) + ' BPM';
+}
+function metroTap() {
+  const now = Date.now();
+  metro.taps = metro.taps.filter(t => now - t < 2500).concat(now).slice(-5);
+  if (metro.taps.length >= 3) metroSet(60000 / ((metro.taps[metro.taps.length - 1] - metro.taps[0]) / (metro.taps.length - 1)));
+}
+function metroLines(song, svc) {
+  const id = (svc ? svc.date + '|' + svc.time + '|' : '') + song.title;
+  if (metro.id !== id) return [el('p', { class: 'song-links' }, el('button', { class: 'btn ghost small', type: 'button', onclick: () => metroStart(id, song) }, `Metronome · ${Math.round(startBpm(song))} BPM`))];
+  const b = (label, aria, fn, cls) => el('button', { class: 'btn small ' + (cls == null ? 'ghost' : cls), type: 'button', 'aria-label': aria, onclick: fn }, label);
+  return [el('p', { class: 'song-links' },
+    el('span', { class: 'metro-dot', id: 'metro-dot' }),
+    el('strong', { id: 'metro-bpm' }, Math.round(metro.bpm) + ' BPM'),
+    el('span', { class: 'song-meta' }, `${metro.bar} beats per bar`)),
+  el('p', { class: 'song-links' },
+    b('−5', 'Slower by 5', () => metroSet(metro.bpm - 5)), b('−1', 'Slower by 1', () => metroSet(metro.bpm - 1)),
+    b('+1', 'Faster by 1', () => metroSet(metro.bpm + 1)), b('+5', 'Faster by 5', () => metroSet(metro.bpm + 5)),
+    b('Tap tempo', 'Tap to set tempo', metroTap),
+    b('Stop', 'Stop metronome', () => { metroStop(); renderView(); }, ''))];
+}
+
+
+// "Driving mode" opens the team's shared Spotify playlist (set SPOTIFY_PLAYLIST_URL in CONFIG).
+function drivingButton(svc) {
+  const weekly = svc.spotify && svc.date >= todayISO() ? svc.spotify : '';
+  const sp = (weekly || String(CONFIG.SPOTIFY_PLAYLIST_URL || '')).trim();
+  return /^https:\/\/open\.spotify\.com\//.test(sp)
+    ? el('p', { class: 'song-links' }, el('a', { class: 'btn small', href: sp, target: '_blank', rel: 'noopener' }, 'Driving mode'))
+    : null;
+}
+
+function songItem(song, svc) {
+  const meta = [
+    song.key && `Original key ${song.key}`,
+    song.bpm && `${song.bpm} BPM`,
+    song.timeSig && `${song.timeSig} time`
+  ].filter(Boolean);
+  const links = [
+    song.youtube && el('a', { href: song.youtube, target: '_blank', rel: 'noopener' }, song.youtubeAuto ? 'Search YouTube' : 'YouTube'),
+    el('a', { href: 'https://open.spotify.com/search/' + encodeURIComponent(song.title.replace(/\s+by\s+/i, ' ')), target: '_blank', rel: 'noopener' }, 'Search Spotify'),
+    song.chart && el('a', { href: song.chart, target: '_blank', rel: 'noopener' }, song.chartAuto ? 'Find chords' : 'Chord chart / PDF'),
+    !(parseFloat(song.bpm) > 0) && el('a', { href: 'https://www.google.com/search?q=' + encodeURIComponent(song.title.replace(/\s+by\s+/i, ' ') + ' multitracks key bpm'), target: '_blank', rel: 'noopener' }, 'Find BPM')
+  ].filter(Boolean);
+  const lk = leaderKey(song, svc), fit = fitKey(song, myRange());
+  const keys = [
+    song.playKey && el('p', { class: 'song-key' }, el('strong', null, `We play in ${song.playKey}`), capoText(song.playKey)),
+    lk && el('p', { class: 'song-key' }, `${lk.name}'s key: ${lk.key}`, capoText(lk.key)),
+    fit && el('p', { class: 'song-key fit' }, fit.tooWide ? 'Too wide for your range in any key.'
+      : `Fits your voice: ${fit.key}${!fit.shift ? ' (original key)' : fit.shift % 12 === 0 ? ` (same key, ${Math.abs(fit.shift / 12) > 1 ? Math.abs(fit.shift / 12) + ' octaves' : 'an octave'} ${fit.shift < 0 ? 'lower' : 'higher'})` : ` (${fit.shift > 0 ? '+' : ''}${fit.shift} semitones)`}`, fit.key ? capoText(fit.key) : '')
+  ].filter(Boolean);
+  return el('li', null,
+    el('strong', null, song.title),
+    meta.length ? el('p', { class: 'song-meta' }, meta.join('  ·  ')) : null,
+    ...keys,
+    ...phraseLines(song),
+    ...metroLines(song, svc),
+    links.length ? el('p', { class: 'song-links' }, links) : null,
+    song.notes ? el('p', { class: 'song-notes' }, song.notes) : null);
+}
+
+
+/* ---------- Calendar (.ics) helpers ---------- */
+function icsEscape(str) {
+  return String(str || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+}
+function icsStamp(d = new Date()) {
+  return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+}
+function icsLocal(dateISO, hhmm) {
+  return dateISO.replace(/-/g, '') + 'T' + String(hhmm || '0900').replace(':', '') + '00';
+}
+function icsEnd(dateISO, hhmm) {
+  const [h, m] = String(hhmm || '09:00').split(':').map(Number);
+  const endH = (h + 2) % 24;
+  const endDate = (h + 2) >= 24 ? (() => { const d = dateOf(dateISO); d.setDate(d.getDate() + 1); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; })() : dateISO;
+  return icsLocal(endDate, `${pad(endH)}:${pad(m || 0)}`);
+}
+function buildIcs(services, person) {
+  const lines = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Victory Tacloban Worship//Schedule//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'
+  ];
+  services.forEach(svc => {
+    const mine = person && person !== ALL ? rolesOf(svc, person) : [];
+    const title = mine.length ? `${svc.label} - ${mine.map(k => ROLE_LABEL[k]).join(', ')}` : svc.label;
+    const team = ROLE_ORDER.filter(k => svc.team[k].raw).map(k => `${ROLE_LABEL[k]}: ${svc.team[k].raw}`).join('\\n');
+    const songs = svc.songs.map((sg,i)=> `${i+1}. ${sg.title}${sg.key ? ' ('+sg.key+')':''}`).join('\\n');
+    const desc = [mine.length ? `Your role: ${mine.map(k => ROLE_LABEL[k]).join(', ')}` : '', team ? 'Team:\\n'+team : '', songs ? 'Setlist:\\n'+songs : ''].filter(Boolean).join('\\n\\n');
+    const uid = `${svc.date}-${String(svc.time||'0900').replace(':','')}-${normName(svc.label)}@victory-tacloban-worship`;
+    lines.push('BEGIN:VEVENT');
+    lines.push('UID:' + icsEscape(uid));
+    lines.push('DTSTAMP:' + icsStamp());
+    lines.push('DTSTART;TZID=Asia/Manila:' + icsLocal(svc.date, svc.time || '09:00'));
+    lines.push('DTEND;TZID=Asia/Manila:' + icsEnd(svc.date, svc.time || '09:00'));
+    lines.push('SUMMARY:' + icsEscape(title));
+    if (desc) lines.push('DESCRIPTION:' + icsEscape(desc));
+    lines.push('LOCATION:' + icsEscape('Victory Tacloban'));
+    lines.push('END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n');
+}
+function downloadIcs(filename, content) {
+  const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function addToCalendar(services, person) {
+  const list = Array.isArray(services) ? services : [services];
+  if (!list.length) return;
+  const namePart = person && person !== ALL ? '-' + normName(person).replace(/[^a-z0-9]+/g,'-').slice(0,24) : '';
+  const file = list.length === 1 ? `victory-service-${list[0].date}${namePart}.ics` : `victory-services${namePart}.ics`;
+  downloadIcs(file, buildIcs(list, person));
+  toast(list.length === 1 ? 'Calendar file downloaded.' : `${list.length} services added to calendar file.`);
+}
+function calButton(svc, person) {
+  return el('button', { class: 'btn small', type: 'button', onclick: () => addToCalendar([svc], person) }, 'Add to calendar');
+}
+function actionRow(svc, person) {
+  const parts = [calButton(svc, person)];
+  return el('div', { class: 'action-row' }, parts);
+}
+function feedBox(person) {
+  return el('div', { class: 'empty', style: 'margin-top:12px' }, `Calendar feed is not configured for ${person}.`);
+}
 /* ---------- Schedule tab ---------- */
 function renderSchedule(v) {
   const person = state.selected;
-  if (!person) { v.appendChild(el('div', { class: 'empty' }, 'Choose your name above to see your upcoming services.')); return; }
+  if (!person) { v.appendChild(el('div', { class: 'empty' }, 'Choose your name above to see your upcoming events.')); return; }
   const isAll = person === ALL;
   const upcoming = state.services.filter(s => s.date >= todayISO());
   const matching = isAll ? upcoming.filter(hasTeam) : upcoming.filter(s => rolesOf(s, person).length);
 
   v.appendChild(el('div', { class: 'person-head' },
-    el('h2', null, isAll ? 'All Upcoming Sundays' : person),
+    el('h2', null, isAll ? 'All Upcoming Events' : person),
     el('span', { class: 'count' }, `${matching.length} service${matching.length === 1 ? '' : 's'}`)
   ));
+  if (!isAll && CONFIG.CAL_FEED && bookingEnabled()) v.appendChild(feedBox(person));
   if (!isAll) renderMyBookings(v);
+  if (!isAll && matching.length > 1) v.appendChild(el('p', { class: 'song-links', style: 'margin-top:14px' },
+    el('button', { class: 'btn small', type: 'button', onclick: () => addToCalendar(matching, person) }, `Add all ${matching.length} to calendar`)));
   if (!matching.length) {
     v.appendChild(el('div', { class: 'empty', style: 'margin-top:12px' },
-      isAll ? 'No lineups have been filled in yet.' : 'You are not on an upcoming lineup yet. Open the Calendar tab to volunteer for a Sunday.'));
+      isAll ? 'No lineups have been filled in yet.' : 'You are not on an upcoming lineup yet. Open the Calendar tab to volunteer for an event.'));
     return;
   }
   const firstDate = matching[0].date;
-  matching.forEach(svc => {
+  matching.forEach(svc => v.appendChild(scheduleCard(svc, isAll ? [] : rolesOf(svc, person), svc.date === firstDate)));
+}
+
+function scheduleCard(svc, mine, isNext) {
+  const dt = dateOf(svc.date);
+  const members = ROLE_ORDER.filter(k => svc.team[k].raw);
+  return el('article', { class: 'service' },
+      el('div', { class: 'date' },
+        el('span', { class: 'dow' }, DOW[dt.getDay()]),
+        el('span', { class: 'day' }, String(dt.getDate())),
+        el('span', { class: 'mon' }, MON[dt.getMonth()])
+      ),
+      el('div', null,
+        el('div', { class: 'service-title' },
+          el('h3', null, svc.label),
+          isNext && el('span', { class: 'next-tag' }, 'NEXT SUNDAY')
+        ),
+        el('p', { class: 'time' }, `${fmtLong(svc.date)} • ${fmtTime(svc.time)}`),
+        mine.map(k => el('div', { class: 'role' }, el('span', { class: 'k' }, 'Your role:'), el('strong', null, ROLE_LABEL[k]))),
+        actionRow(svc, mine.length ? state.selected : ''),
+        el('h4', null, 'Team Lineup'),
+        el('ul', { class: 'team' }, members.map(k => el('li', null, el('span', null, ROLE_LABEL[k]), svc.team[k].raw))),
+        el('h4', null, 'Setlist'),
+        svc.songs.length ? [drivingButton(svc), el('ol', { class: 'songs' }, svc.songs.map(sg => songItem(sg, svc)))] :el('p', { class: 'muted' }, 'Setlist to be announced')
+      )
+    );
+}
+
+/* ---------- Shared week link: #week=YYYY-MM-DD, works until the end of that day ---------- */
+const weekParam = () => { const m = location.hash.match(/^#week=(\d{4}-\d{2}-\d{2})$/); return m ? m[1] : ''; };
+const clearWeek = () => { if (weekParam()) history.replaceState(null, '', location.pathname + location.search); };
+async function shareWeek(date) {
+  const url = location.href.split('#')[0] + '#week=' + date, title = `Worship setlist for ${fmtLong(date)}`;
+  // The phone share sheet only on phones and only for real web addresses; desktop browsers just copy the link.
+  if (navigator.share && /^https?:/.test(url) && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  if (!/^https?:/.test(url)) { window.prompt('This link only works for others once the page is uploaded to your website. Copy it from there. For now:', url); return; }
+  try { await navigator.clipboard.writeText(url); toast(`Link copied. It stops working after ${fmtLong(date)}.`); }
+  catch (e) { window.prompt('Copy this link:', url); }
+}
+const shareButton = svc => el('p', { class: 'song-links' }, el('button', { class: 'btn ghost small', type: 'button', onclick: () => shareWeek(svc.date) }, 'Share this week’s setlist'));
+function renderWeek(v, week) {
+  const back = el('p', null, el('button', { class: 'btn small', type: 'button', onclick: () => { clearWeek(); render(); } }, 'See the full schedule'));
+  if (week < todayISO()) { v.appendChild(el('div', { class: 'notice' }, el('p', null, 'This week’s link has ended.'), back)); return; }
+  const list = state.services.filter(sv => sv.date === week && hasTeam(sv));
+  v.appendChild(el('div', { class: 'person-head' }, el('h2', null, `Setlist for ${fmtLong(week)}`), el('span', { class: 'count' }, `${list.length} service${list.length === 1 ? '' : 's'}`)));
+  if (!list.length) v.appendChild(el('div', { class: 'empty', style: 'margin-top:12px' }, 'No lineup has been posted for this date yet.'));
+  list.forEach(sv => v.appendChild(scheduleCard(sv, [], false)));
+  v.appendChild(back);
+}
+
+/* ---------- Admin / Roster tab: builds the weekly chat message ---------- */
+const upd = { key: '', call: '', notes: '', draft: null, site: lsGet('worship-site-url') };
+const UPD_ROLES = [['Worship Leader', ['vx']], ['Back-up Vocals', ['bv1', 'bv2']], ['Electric Guitar', ['eg']], ['Acoustic Guitar', ['ag']], ['Drums', ['dr']], ['Keyboard', ['kb']], ['Bass Guitar', ['bb']]];
+// Address of this page for the setlist link. A typed address wins; otherwise the page's own address when it is online.
+function siteBase() {
+  const typed = String(upd.site || '').trim().replace(/#.*$/, '');
+  if (/^https?:\/\/\S+$/i.test(typed)) return typed;
+  return /^https?:/.test(location.href) ? location.href.split('#')[0] : '';
+}
+function buildUpdate(svc, o) {
+  const day = dateOf(svc.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  const out = [`${day} · ${fmtTime(svc.time)}`, svc.label, ''];
+  out.push('SETLIST');
+  if (svc.songs.length) svc.songs.forEach((sg, i) => { const k = sg.playKey || sg.key; out.push(`${i + 1}. ${sg.title}${k ? ` (Key: ${k})` : ''}`); });
+  else out.push('To be announced');
+  out.push('', 'LINEUP');
+  const open = [];
+  UPD_ROLES.forEach(([label, keys]) => {
+    const names = keys.map(k => svc.team[k].raw).filter(Boolean);
+    if (names.length) out.push(`${label}: ${names.join(', ')}`); else { out.push(`${label}: Open`); open.push(label); }
+  });
+  if (open.length) out.push('', `Open spots: ${open.join(', ')}.${o.booking ? ' You can book in the app or message any of the core.' : ''}`);
+  if (o.call) out.push('', `Call time: ${o.call}`);
+  if (o.notes) out.push('', o.notes);
+  if (o.base) out.push('', 'Setlist, keys, chord charts and videos:', `${o.base}#week=${svc.date}`);
+  return { text: out.join('\n'), open };
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const t = document.createElement('textarea');
+    t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
+    t.remove(); return ok;
+  }
+}
+function renderUpdate(v) {
+  const list = state.services.filter(s => s.date >= todayISO());
+  v.appendChild(el('div', { class: 'person-head' }, el('h2', null, 'Admin / Roster'),
+    el('span', { class: 'count' }, 'Message for your team chat')));
+  if (!list.length) { v.appendChild(el('div', { class: 'empty', style: 'margin-top:12px' }, 'No upcoming services in the Lineup sheet yet.')); return; }
+  const keyOf = s => `${s.date}|${s.time}`;
+  if (!list.some(s => keyOf(s) === upd.key)) { upd.key = keyOf(list[0]); upd.draft = null; }
+  const svcNow = () => list.find(s => keyOf(s) === upd.key) || list[0];
+  const make = () => buildUpdate(svcNow(), { call: upd.call.trim(), notes: upd.notes.trim(), base: siteBase(), booking: bookingEnabled() });
+
+  const status = el('p', { class: 'upd-status' });
+  const ta = el('textarea', { class: 'upd-in', id: 'upd-text', rows: '16', 'aria-label': 'Team update message' });
+  const paint = (keepDraft) => {
+    const r = make();
+    ta.value = keepDraft && upd.draft != null ? upd.draft : r.text;
+    status.className = 'upd-status ' + (r.open.length ? 'warn' : 'ok');
+    status.textContent = r.open.length ? `${r.open.length} role${r.open.length === 1 ? '' : 's'} still open: ${r.open.join(', ')}` : 'Lineup is complete';
+  };
+  const regen = () => { upd.draft = null; paint(false); };
+
+  const sel = el('select', { id: 'upd-svc', 'aria-label': 'Service' }, list.map(s =>
+    el('option', { value: keyOf(s) }, `${dateOf(s.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} · ${fmtTime(s.time)} · ${s.label}`)));
+  sel.value = upd.key;
+  sel.addEventListener('change', () => { upd.key = sel.value; regen(); });
+  const call = el('input', { class: 'upd-in', id: 'upd-call', type: 'text', placeholder: 'e.g. 8:30 AM', value: upd.call });
+  call.addEventListener('input', () => { upd.call = call.value; regen(); });
+  const notes = el('input', { class: 'upd-in', id: 'upd-notes', type: 'text', placeholder: 'e.g. Wear the team shirt. Rehearsal Saturday 4 PM.', value: upd.notes });
+  notes.addEventListener('input', () => { upd.notes = notes.value; regen(); });
+  ta.addEventListener('input', () => { upd.draft = ta.value; });
+
+  v.appendChild(el('div', { class: 'upd-grid' },
+    el('div', { class: 'wide' }, el('label', { for: 'upd-svc' }, 'Service'), el('div', { class: 'select-wrap' }, sel)),
+    el('div', null, el('label', { for: 'upd-call' }, 'Call time (optional)'), call),
+    el('div', null, el('label', { for: 'upd-notes' }, 'Note for the team (optional)'), notes)));
+  v.appendChild(status);
+  v.appendChild(ta);
+  paint(true);
+
+  const actions = el('div', { class: 'upd-actions' },
+    el('button', { class: 'btn', type: 'button', onclick: async () => { toast((await copyText(ta.value)) ? 'Message copied. Paste it into your team chat.' : 'Could not copy. Select the text and copy it.'); } }, 'Copy message'),
+    navigator.share && el('button', { class: 'btn ghost', type: 'button', onclick: async () => { try { await navigator.share({ text: ta.value }); } catch (e) {} } }, 'Share…'),
+    el('button', { class: 'btn ghost', type: 'button', onclick: () => { regen(); toast('Message reset.'); } }, 'Reset message'));
+  v.appendChild(actions);
+
+  const site = el('input', { class: 'upd-in', id: 'upd-site', type: 'url', placeholder: 'https://your-page-address', value: upd.site });
+  site.addEventListener('change', () => { upd.site = site.value.trim(); lsSet('worship-site-url', upd.site); upd.draft = null; renderView(); });
+  v.appendChild(el('details', { class: 'upd-box', open: siteBase() ? null : true },
+    el('summary', null, siteBase() ? 'Setlist link settings' : 'Add your page address to include the setlist link'),
+    el('p', { class: 'muted', style: 'margin:8px 0' }, siteBase()
+      ? `The message links to ${siteBase()}#week=${svcNow().date}. The link stops working after that date.`
+      : 'This page is not online yet, so the message has no setlist link. Once it is online, it is added automatically. You can also type the address here.'),
+    el('label', { for: 'upd-site' }, 'Page address (optional)'), site));
+}
+
+/* ---------- Campus Schedule tab ---------- */
+function renderYouthService(v) {
+  const isYouthService = svc => /^youth service\b/i.test(svc.label.trim());
+  const upcoming = state.services.filter(s => isYouthService(s) && s.date >= todayISO());
+  const person = state.selected;
+  const isAll = person === ALL;
+  const firstDate = upcoming.length ? upcoming[0].date : null;
+
+  v.appendChild(el('section', { class: 'youth-intro' },
+    el('h2', null, 'Campus Schedule'),
+    el('p', { class: 'muted' }, 'Upcoming campus services, team lineups, and setlists in one place.')
+  ));
+  v.appendChild(el('div', { class: 'person-head' },
+    el('h2', null, 'Upcoming Campus Services'),
+    el('span', { class: 'count' }, `${upcoming.length} event${upcoming.length === 1 ? '' : 's'}`)
+  ));
+
+  if (!upcoming.length) {
+    v.appendChild(el('div', { class: 'empty', style: 'margin-top:12px' }, 'No upcoming campus services yet.'));
+    return;
+  }
+
+  upcoming.forEach(svc => {
     const dt = dateOf(svc.date);
-    const mine = isAll ? [] : rolesOf(svc, person);
+    const mine = !isAll && person ? rolesOf(svc, person) : [];
     const members = ROLE_ORDER.filter(k => svc.team[k].raw);
     v.appendChild(el('article', { class: 'service' },
       el('div', { class: 'date' },
@@ -633,20 +1648,24 @@ function renderSchedule(v) {
       el('div', null,
         el('div', { class: 'service-title' },
           el('h3', null, svc.label),
-          svc.date === firstDate && el('span', { class: 'next-tag' }, 'NEXT SUNDAY')
+          svc.date === firstDate && el('span', { class: 'next-tag' }, 'NEXT')
         ),
         el('p', { class: 'time' }, `${fmtLong(svc.date)} • ${fmtTime(svc.time)}`),
         mine.map(k => el('div', { class: 'role' }, el('span', { class: 'k' }, 'Your role:'), el('strong', null, ROLE_LABEL[k]))),
+        el('p', { class: 'song-links' }, calButton(svc, mine.length ? person : '')),
         el('h4', null, 'Team Lineup'),
-        el('ul', { class: 'team' }, members.map(k => el('li', null, el('span', null, ROLE_LABEL[k]), svc.team[k].raw))),
+        members.length
+          ? el('ul', { class: 'team' }, members.map(k => el('li', null, el('span', null, ROLE_LABEL[k]), svc.team[k].raw)))
+          : el('p', { class: 'muted' }, 'Lineup to be announced'),
         el('h4', null, 'Setlist'),
-        svc.songs.length ? el('ol', { class: 'songs' }, svc.songs.map(s => el('li', null, s))) : el('p', { class: 'muted' }, 'Setlist to be announced')
+        svc.songs.length ? [drivingButton(svc), el('ol', { class: 'songs' }, svc.songs.map(sg => songItem(sg, svc)))] :el('p', { class: 'muted' }, 'Setlist to be announced')
       )
     ));
   });
 }
 
 /* ---------- Calendar tab ---------- */
+
 function renderCalendar(v) {
   const person = state.selected;
   const isAll = person === ALL;
@@ -661,15 +1680,15 @@ function renderCalendar(v) {
   v.appendChild(el('div', { class: 'cal-head' },
     el('h2', null, title),
     el('div', { class: 'cal-nav' },
-      el('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Previous month', onclick: () => shift(-1) }, '‹'),
+      el('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Previous month', onclick: () => shift(-1) }, '\u2039'),
       el('button', { class: 'btn ghost', type: 'button', onclick: () => { const n = new Date(); state.month = new Date(n.getFullYear(), n.getMonth(), 1); render(); } }, 'Today'),
-      el('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Next month', onclick: () => shift(1) }, '›')
+      el('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Next month', onclick: () => shift(1) }, '\u203A')
     )
   ));
   v.appendChild(el('div', { class: 'legend' },
-    el('span', null, el('i', { class: 'l-serving' }), 'You’re serving'),
+    el('span', null, el('i', { class: 'l-serving' }), "You're serving"),
     el('span', null, el('i', { class: 'l-booked' }), 'You volunteered'),
-    el('span', null, el('i', { class: 'l-open' }), 'Service day')
+    el('span', null, el('i', { class: 'l-open' }), 'Event day')
   ));
 
   const grid = el('div', { class: 'cal', role: 'grid', 'aria-label': title });
@@ -697,7 +1716,7 @@ function renderCalendar(v) {
     }
     const inner = [el('span', { class: 'n' }, String(d.getDate())), pill];
     grid.appendChild(svcs.length
-      ? el('button', { class: cls.join(' '), type: 'button', role: 'gridcell', 'aria-label': `${fmtWeekday(iso)}, ${svcs.length} services`, 'aria-pressed': String(iso === state.pickedDate), onclick: () => { state.pickedDate = iso; render(); const dd = $('day-detail'); if (dd) dd.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, inner)
+      ? el('button', { class: cls.join(' '), type: 'button', role: 'gridcell', 'aria-label': `${fmtWeekday(iso)}, ${svcs.length} events`, 'aria-pressed': String(iso === state.pickedDate), onclick: () => { state.pickedDate = iso; render(); openServiceModal(svcs, iso); } }, inner)
       : el('div', { class: cls.join(' '), role: 'gridcell' }, inner));
   }
   v.appendChild(grid);
@@ -710,12 +1729,13 @@ function renderCalendar(v) {
     svcs.forEach(svc => detail.appendChild(serviceCard(svc, person)));
     v.appendChild(detail);
   } else {
-    v.appendChild(el('p', { class: 'muted', style: 'margin-top:16px' }, 'Select a Sunday on the calendar to see its lineup' + (bookingEnabled() ? ' and volunteer.' : '.')));
+    v.appendChild(el('p', { class: 'muted', style: 'margin-top:16px' }, 'Select an event on the calendar to see its lineup' + (bookingEnabled() ? ' and volunteer.' : '.')));
   }
   if (person && !isAll) renderMyBookings(v);
 }
 
-function serviceCard(svc, person) {
+function serviceCard(svc, person, opts) {
+  const o = opts || {};
   const isAll = person === ALL;
   const mine = person && !isAll ? rolesOf(svc, person) : [];
   const myBk = person && !isAll ? bookingFor(person, svc) : null;
@@ -724,31 +1744,50 @@ function serviceCard(svc, person) {
   const future = svc.date >= todayISO();
   const key = `${svc.date}|${svc.time}`;
 
-  const card = el('article', { class: 'svc-card' },
-    el('div', { class: 'svc-top' }, el('h4', null, `${fmtTime(svc.time)} · ${svc.label}`), el('span', { class: 'muted' }, hasTeam(svc) ? '' : 'Lineup not set yet')),
-    el('ul', { class: 'team' }, ROLE_ORDER.map(k => el('li', null, el('span', null, ROLE_LABEL[k]),
-      svc.team[k].raw ? svc.team[k].raw : el('em', { class: 'vacant' }, 'Open'))))
+  const card = el('article', { class: 'svc-card' + (o.inModal ? ' svc-card-modal' : '') },
+    el('div', { class: 'svc-top' },
+      el('div', null,
+        el('h4', null, `${fmtTime(svc.time)} \u2022 ${svc.label}`),
+        el('span', { class: 'muted' }, fmtLong(svc.date))
+      ),
+      el('span', { class: hasTeam(svc) ? 'pill set' : 'pill open' }, hasTeam(svc) ? `${ROLE_ORDER.filter(k=>svc.team[k].raw).length}/${ROLE_ORDER.length} filled` : 'Lineup not set')
+    ),
+    el('div', { class: 'roster-grid' }, ROLE_ORDER.map(k => {
+      const filled = !!svc.team[k].raw;
+      const isMine = mine.includes(k);
+      return el('div', { class: 'roster-slot' + (filled ? ' filled' : ' open') + (isMine ? ' mine' : '') },
+        el('span', { class: 'slot-role' }, ROLE_LABEL[k]),
+        el('span', { class: 'slot-name' + (filled ? '' : ' vacant') }, filled ? svc.team[k].raw : 'Open slot')
+      );
+    }))
   );
   if (vols.length) card.appendChild(el('p', { class: 'vols' }, 'Volunteers: ' + vols.map(b => `${b.name} (${b.role || 'Any role'})`).join(', ')));
 
-  if (!person || isAll || !bookingEnabled() && !mine.length) return card;
+  if (!person || isAll || (!bookingEnabled() && !mine.length)) {
+    if (o.inModal && future) card.appendChild(el('p', { class: 'muted', style: 'margin-top:14px' }, 'Choose your name on the main page to volunteer for open slots.'));
+    return card;
+  }
   if (mine.length) {
-    card.appendChild(el('div', { class: 'status-line serving' }, el('span', null, `You’re serving as ${mine.map(k => ROLE_LABEL[k]).join(' and ')}.`)));
+    card.appendChild(el('div', { class: 'status-line serving' }, el('span', null, `You're serving as ${mine.map(k => ROLE_LABEL[k]).join(' and ')}.`), future && calButton(svc, person)));
   } else if (myBk) {
     card.appendChild(el('div', { class: 'status-line' },
       el('span', null, `You volunteered (${myBk.role || 'Any role'}). Waiting for your admin to confirm.`),
       el('button', { class: 'btn small danger', type: 'button', disabled: state.busy === key, onclick: () => cancelBooking(svc) }, 'Cancel volunteering')
     ));
   } else if (future && open.length) {
-    const sel = el('select', { class: 'mini-select', id: 'role-' + key.replace(/\W/g, ''), 'aria-label': 'Role' },
+    const sel = el('select', { class: 'mini-select', id: 'role-' + key.replace(/\W/g, '') + (o.inModal ? '-m' : ''), 'aria-label': 'Role' },
       el('option', { value: 'Any role' }, 'Any open role'),
       open.map(k => el('option', { value: ROLE_LABEL[k] }, ROLE_LABEL[k])));
     card.appendChild(el('div', { class: 'book-row' },
-      el('span', { class: 'book-label' }, 'Role'), sel,
-      el('button', { class: 'btn', type: 'button', disabled: state.busy === key, onclick: () => book(svc, sel.value) }, state.busy === key ? 'Booking…' : 'Volunteer for this service')
+      el('span', { class: 'book-label' }, 'Volunteer'), sel,
+      el('button', { class: 'btn', type: 'button', disabled: state.busy === key, onclick: () => book(svc, sel.value) }, state.busy === key ? 'Booking...' : 'Volunteer for this service')
     ));
   } else if (future) {
     card.appendChild(el('p', { class: 'muted', style: 'margin-top:12px' }, 'Every role is filled for this service.'));
+  }
+  if (o.inModal && svc.songs && svc.songs.length) {
+    card.appendChild(el('h4', null, 'Setlist'));
+    card.appendChild(el('ol', { class: 'songs' }, svc.songs.map(sg => songItem(sg, svc))));
   }
   return card;
 }
@@ -762,10 +1801,605 @@ function renderMyBookings(v) {
   list.forEach(b => {
     const svc = state.services.find(s => s.date === b.date && s.time === b.time) || { date: b.date, time: b.time };
     box.appendChild(el('div', { class: 'bk-row' },
-      el('span', null, `${fmtLong(b.date)} · ${fmtTime(b.time)} · ${b.role || 'Any role'}`),
+      el('span', null, `${fmtLong(b.date)} \u2022 ${fmtTime(b.time)} \u2022 ${b.role || 'Any role'}`),
       el('button', { class: 'btn small danger', type: 'button', onclick: () => cancelBooking(svc) }, 'Cancel')));
   });
   v.appendChild(box);
+}
+
+/* ---------- Service details modal ---------- */
+function openServiceModal(svcs, date) {
+  const modal = $('service-modal');
+  const body = $('modal-body');
+  const title = $('modal-title');
+  const sub = $('modal-sub');
+  if (!modal || !body) return;
+  const list = Array.isArray(svcs) ? svcs : [svcs];
+  const d = date || (list[0] && list[0].date);
+  title.textContent = d ? fmtWeekday(d) : 'Roster details';
+  sub.textContent = list.length ? `${list.length} service${list.length === 1 ? '' : 's'} \u2022 Tap outside to close` : '';
+  body.innerHTML = '';
+  if (!list.length) {
+    body.appendChild(el('div', { class: 'empty' }, 'No services for this date yet.'));
+  } else {
+    list.forEach(svc => body.appendChild(serviceCard(svc, state.selected, { inModal: true })));
+  }
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeServiceModal() {
+  const modal = $('service-modal');
+  if (!modal) return;
+  modal.hidden = true;
+  document.body.style.overflow = '';
+}
+document.addEventListener('click', (e) => {
+  if (e.target && (e.target.id === 'modal-backdrop' || e.target.closest('#modal-close'))) closeServiceModal();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeServiceModal(); });
+
+/* ---------- Admin / roster manager ---------- */
+try { localStorage.removeItem('worship-admin-pin'); } catch (e) {}
+const adminState = {
+  key: '',
+  originKey: '',
+  draft: null,
+  busy: false,
+  msg: '',
+  err: false
+};
+
+function serviceKey(svc) {
+  return [svc && svc.date, svc && svc.time, svc && svc.label].map(v => String(v || '')).join('|');
+}
+function blankTeam() { const t = {}; ROLE_ORDER.forEach(k => t[k] = ''); return t; }
+function adminServices() {
+  return state.services
+    .filter(s => s && validISODate(s.date) && s.date >= todayISO())
+    .sort((a,b) => (a.date + String(a.time || '') + String(a.label || '')).localeCompare(b.date + String(b.time || '') + String(b.label || '')));
+}
+function getAdminService() {
+  const list = adminServices();
+  if (!list.length) return null;
+  if (!list.some(s => serviceKey(s) === adminState.key)) adminState.key = serviceKey(list[0]);
+  return list.find(s => serviceKey(s) === adminState.key) || list[0];
+}
+function makeDraft(svc) {
+  const team = {};
+  ROLE_ORDER.forEach(k => { team[k] = (svc && svc.team && svc.team[k] && svc.team[k].raw) || ''; });
+  return {
+    date: validISODate(svc && svc.date) ? svc.date : todayISO(),
+    time: String(svc && svc.time || '09:00'),
+    label: String(svc && svc.label || 'Worship Service'),
+    team,
+    songs: ((svc && svc.songs) || []).map(s => typeof s === 'string' ? s : s.title).slice(0, 8)
+  };
+}
+function ensureDraft() {
+  const svc = getAdminService();
+  if (!svc) {
+    if (!adminState.draft) {
+      adminState.draft = makeDraft(null);
+      adminState.draft._key = '__new__';
+      adminState.key = '__new__';
+      adminState.originKey = '__new__';
+    }
+    return null;
+  }
+  if (adminState.key === '__new__' && adminState.draft && adminState.draft._key === '__new__') return null;
+  if (!adminState.draft || adminState.draft._key !== serviceKey(svc)) {
+    adminState.draft = makeDraft(svc);
+    adminState.draft._key = serviceKey(svc);
+    adminState.key = serviceKey(svc);
+    adminState.originKey = serviceKey(svc);
+  }
+  return svc;
+}
+function rosterNameOptions() {
+  const names = [];
+  (state.roster || []).forEach(p => {
+    const n = String(p && p.name || '').trim();
+    if (n && !names.some(x => normName(x) === normName(n))) names.push(n);
+  });
+  return names.sort((a, b) => a.localeCompare(b));
+}
+function nameExists(name) {
+  const n = normName(name);
+  return !n || state.roster.some(p => normName(p.name) === n || p.aliases.some(a => normName(a) === n));
+}
+
+/* ---------- Local roster drafts (HTML + Google Sheet friendly) ---------- */
+const DRAFTS_KEY = 'worship-admin-drafts';
+function localDrafts() {
+  try {
+    const v = JSON.parse(lsGet(DRAFTS_KEY) || '{}');
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return {};
+    const clean = {};
+    Object.keys(v).forEach(k => { if (v[k] && validISODate(v[k].date)) clean[k] = v[k]; });
+    return clean;
+  } catch (e) { return {}; }
+}
+function saveLocalDraft(draft) {
+  if (!draft) return;
+  const key = draft._key && draft._key !== '__new__' ? draft._key : serviceKey(draft);
+  draft._key = key;
+  const all = localDrafts();
+  const copy = JSON.parse(JSON.stringify(draft));
+  delete copy._key;
+  all[key] = copy;
+  lsSet(DRAFTS_KEY, JSON.stringify(all));
+}
+function removeLocalDraft(key) {
+  const all = localDrafts();
+  delete all[key];
+  lsSet(DRAFTS_KEY, JSON.stringify(all));
+}
+function loadLocalDraft(key) {
+  const data = localDrafts()[key];
+  if (!data) return;
+  if (!validISODate(data.date)) {
+    removeLocalDraft(key);
+    adminState.msg = 'That saved draft had an invalid date and was removed.';
+    adminState.err = true;
+    render();
+    return;
+  }
+  adminState.draft = JSON.parse(JSON.stringify(data));
+  adminState.draft._key = key;
+  adminState.key = key;
+  adminState.originKey = key;
+  adminState.msg = 'Loaded your saved draft.';
+  adminState.err = false;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function draftService(draft) {
+  const team = {};
+  ROLE_ORDER.forEach(k => { team[k] = { raw: String((draft.team || {})[k] || ''), person: String((draft.team || {})[k] || '') }; });
+  return {
+    date: draft.date, time: draft.time, label: draft.label || 'Worship Service', team,
+    songs: (draft.songs || []).filter(Boolean).map(t => ({ title: String(t) }))
+  };
+}
+function mergeLocalDrafts(services, roster, library) {
+  const drafts = localDrafts();
+  const match = makeMatcher(roster, CONFIG.ALIASES);
+  const out = (services || []).map(s => Object.assign({}, s));
+  Object.keys(drafts).forEach(key => {
+    const d = drafts[key];
+    if (!d || !validISODate(d.date) || !d.time) return;
+    const team = {};
+    ROLE_ORDER.forEach(k => {
+      const raw = String(((d.team || {})[k]) || '');
+      team[k] = { raw, person: raw ? match(raw) : null };
+    });
+    const songs = (d.songs || []).filter(Boolean).map(t => songDetails(String(t), library || new Map()));
+    const svc = { date: d.date, time: d.time, label: d.label || 'Worship Service', team, songs, spotify: '' };
+    const k = serviceKey(svc);
+    const idx = out.findIndex(s => serviceKey(s) === k);
+    if (idx >= 0) out[idx] = Object.assign({}, out[idx], svc, { spotify: out[idx].spotify || '' });
+    else out.push(svc);
+  });
+  out.sort((a, b) => (a.date + a.time + a.label).localeCompare(b.date + b.time + b.label));
+  return out;
+}
+function updateDraftMeta(prop, value) {
+  const d = adminState.draft;
+  if (!d) return;
+  d[prop] = value;
+  const nextKey = serviceKey(d);
+  if (adminState.originKey && adminState.originKey !== '__new__' && adminState.originKey !== nextKey) removeLocalDraft(adminState.originKey);
+  d._key = nextKey;
+  adminState.key = nextKey;
+  adminState.originKey = nextKey;
+}
+function newServiceDraft() {
+  adminState.draft = makeDraft(null);
+  adminState.draft._key = '__new__';
+  adminState.key = '__new__';
+  adminState.originKey = '__new__';
+  adminState.msg = '';
+  adminState.err = false;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function previousServiceForDraft() {
+  const d = adminState.draft;
+  if (!d || !validISODate(d.date)) return null;
+  const current = String(d.date) + '|' + String(d.time || '') + '|' + String(d.label || '');
+  const key = d._key || current;
+  const rank = s => String(s.date) + '|' + String(s.time || '') + '|' + String(s.label || '');
+  return state.services
+    .filter(s => s && validISODate(s.date) && serviceKey(s) !== key)
+    .sort((a, b) => rank(b).localeCompare(rank(a)))
+    .find(s => rank(s).localeCompare(current) < 0) || null;
+}
+function copyPreviousRoster() {
+  const prev = previousServiceForDraft();
+  const d = adminState.draft;
+  if (!prev || !d) return;
+  if (!d.team) d.team = blankTeam();
+  ROLE_ORDER.forEach(k => { d.team[k] = (prev.team && prev.team[k] && prev.team[k].raw) || ''; });
+  d.songs = (prev.songs || []).map(s => typeof s === 'string' ? s : s.title).filter(Boolean);
+  if (!d.songs.length) d.songs = [''];
+  adminState.msg = `Copied the team and setlist from ${fmtWeekday(prev.date)}. Adjust anything you need, then save.`;
+  adminState.err = false;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+async function copyDraftRoster() {
+  const d = adminState.draft;
+  if (!d) return;
+  const lines = [`${fmtWeekday(d.date)} · ${fmtTime(d.time)} · ${d.label || 'Worship Service'}`, '', 'TEAM'];
+  ROLE_ORDER.forEach(k => lines.push(`${ROLE_LABEL[k]}: ${String((d.team || {})[k] || '').trim() || 'Open'}`));
+  const songs = (d.songs || []).filter(Boolean);
+  if (songs.length) { lines.push('', 'SETLIST'); songs.forEach((s, i) => lines.push(`${i + 1}. ${s}`)); }
+  const ok = await copyText(lines.join('\n'));
+  toast(ok ? 'Roster copied to clipboard.' : 'Could not copy. Please select the text manually.');
+}
+async function copyDraftUpdate() {
+  const d = adminState.draft;
+  if (!d) return;
+  const msg = buildUpdate(draftService(d), { call: '', notes: '', base: siteBase(), booking: bookingEnabled() });
+  const ok = await copyText(msg.text);
+  toast(ok ? 'Team update copied to clipboard.' : 'Could not copy. Please select the text manually.');
+}
+
+async function copySheetRow() {
+  const d = adminState.draft;
+  if (!d) return;
+  const songs = (d.songs || []).map(s => String(s || '').trim()).filter(Boolean);
+  const filled = ROLE_ORDER.filter(k => String((d.team || {})[k] || '').trim()).length;
+  const day = validISODate(d.date) ? dateOf(d.date).toLocaleDateString('en-US', { weekday: 'long' }) : '';
+  const row = [
+    d.date || '',
+    day,
+    String(d.label || 'Worship Service').trim(),
+    d.time || '',
+    ...SHEET_ROLE_ORDER.map(k => String((d.team || {})[k] || '').trim()),
+    ...Array.from({ length: 5 }, (_, i) => songs[i] || ''),
+    filled === ROLE_ORDER.length ? 'Ready' : 'In progress'
+  ];
+  const ok = await copyText(row.join('\t'));
+  const extra = songs.length > 5 ? ' Only the first 5 songs fit the sheet row.' : '';
+  toast(ok ? `Sheet row copied. Paste it into the matching Lineup row.${extra}` : 'Could not copy. Please select the text manually.');
+}
+
+async function saveRosterDraft() {
+  const draft = adminState.draft;
+  if (!draft) return;
+  if (!validISODate(draft.date) || !draft.time || !String(draft.label || '').trim()) {
+    adminState.err = true;
+    adminState.msg = 'Please fill in a valid date, time, and service name before saving.';
+    render(); return;
+  }
+  draft.date = String(draft.date).slice(0, 10);
+  draft.time = String(draft.time).slice(0, 5);
+  draft.songs = (draft.songs || []).map(s => String(s || '').trim()).filter(Boolean);
+  adminState.busy = true; adminState.msg = ''; adminState.err = false; renderView();
+
+  let remoteSaved = false, remoteError = '';
+  if (bookingEnabled()) {
+    try {
+      const params = {
+        action: 'save_lineup',
+        date: draft.date,
+        time: draft.time,
+        label: String(draft.label).trim(),
+        songs: draft.songs.join(' | ')
+      };
+      ROLE_ORDER.forEach(k => { params[k] = String((draft.team || {})[k] || '').trim(); });
+      const res = await api(params);
+      if (!res || !res.ok) throw new Error((res && res.error) || 'Could not save the roster.');
+      remoteSaved = true;
+    } catch (e) { remoteError = String((e && e.message) || e); }
+  }
+
+  saveLocalDraft(draft);
+  state.sig = '';
+  try { await loadAll(false); } catch (e) { console.warn(e); }
+  adminState.busy = false;
+  adminState.err = bookingEnabled() && !remoteSaved;
+  if (remoteSaved) adminState.msg = 'Saved on this device and sent to the system. Google Sheets remains the database; refresh to pick up sheet changes.';
+  else if (bookingEnabled()) adminState.msg = 'Saved on this device. The system did not accept the save (' + remoteError + '). Use “Copy sheet row” to update the Lineup tab.';
+  else adminState.msg = 'Saved on this device. Google Sheets remains the database; paste the row into the sheet when ready.';
+  render();
+}
+
+function renderAdmin(v) {
+  const wrap = el('div', { class: 'admin-layout' });
+  const svc = ensureDraft();
+  const draft = adminState.draft;
+  const list = adminServices();
+  const drafts = localDrafts();
+  if (!draft.team) draft.team = blankTeam();
+  if (!Array.isArray(draft.songs)) draft.songs = [];
+  if (!draft.songs.length) draft.songs = [''];
+
+  const memberNames = rosterNameOptions();
+  const filled = ROLE_ORDER.filter(k => String(draft.team[k] || '').trim()).length;
+  const draftCount = Object.keys(drafts).length;
+
+  /* Hero */
+  wrap.appendChild(el('section', { class: 'admin-hero' },
+    el('span', { class: 'hero-kicker' }, 'Roster control room'),
+    el('h2', null, 'Admin workspace'),
+    el('p', null, 'Build the team lineup, set the setlist, preview it, and share it - without opening Google Sheets. Your work is saved on this device and Google Sheets stays the database.'),
+    el('div', { class: 'hero-badges' },
+      el('span', { class: 'hero-badge' }, el('span', { class: 'dot' }), 'No PIN required'),
+      el('span', { class: 'hero-badge' }, `${list.length} upcoming ${list.length === 1 ? 'service' : 'services'}`),
+      el('span', { class: 'hero-badge' }, `${draftCount} local ${draftCount === 1 ? 'draft' : 'drafts'}`)
+    )
+  ));
+
+  const field = (labelText, control, hint) => el('div', { class: 'field' },
+    el('label', null, labelText), control, hint ? el('p', { class: 'hint' }, hint) : null);
+  const section = (n, title, desc) => {
+    const sec = el('section', { class: 'admin-section' });
+    sec.appendChild(el('div', { class: 'admin-section-head' },
+      el('div', { class: 'section-title' },
+        el('span', { class: 'step-badge' }, String(n)),
+        el('div', null, el('h4', null, title), el('p', null, desc))
+      )
+    ));
+    return sec;
+  };
+
+  const editor = el('section', { class: 'admin-card' });
+  editor.appendChild(el('div', { class: 'admin-card-head' },
+    el('div', null,
+      el('h3', null, 'Roster editor'),
+      el('p', null, 'Work through the steps below. Changes are kept on this device as you go.')
+    ),
+    el('span', { class: 'hint-chip' }, 'Auto-saved locally')
+  ));
+
+  /* Step 1 - choose service */
+  const step1 = section(1, 'Choose the service', 'Pick an upcoming service from the sheet, or start a new one.');
+  const serviceSelect = el('select', { class: 'upd-in', id: 'admin-service' },
+    el('option', { value: '__new__' }, '+ New service'),
+    list.map(s => el('option', { value: serviceKey(s) }, `${fmtWeekday(s.date)} · ${fmtTime(s.time)} · ${s.label}`))
+  );
+  serviceSelect.value = adminState.key && (adminState.key === '__new__' || list.some(s => serviceKey(s) === adminState.key)) ? adminState.key : '__new__';
+  serviceSelect.addEventListener('change', e => {
+    if (e.target.value === '__new__') { newServiceDraft(); return; }
+    adminState.key = e.target.value;
+    adminState.originKey = e.target.value;
+    adminState.draft = null;
+    adminState.msg = ''; adminState.err = false;
+    render();
+  });
+  const prevSvc = previousServiceForDraft();
+  step1.appendChild(el('div', { class: 'admin-toolbar' },
+    field('Service', serviceSelect, 'Choose a sheet service, or create a new one.'),
+    el('button', { class: 'btn ghost', type: 'button', onclick: newServiceDraft }, '+ New service'),
+    el('button', {
+      class: 'btn ghost', type: 'button', disabled: !prevSvc,
+      title: prevSvc ? `Copy team and setlist from ${fmtWeekday(prev.date)}` : 'No earlier service to copy from',
+      onclick: copyPreviousRoster
+    }, 'Copy previous roster'),
+    el('button', {
+      class: 'btn ghost', type: 'button',
+      title: 'Reload members and services from the Google Sheet',
+      onclick: () => { adminState.msg = ''; adminState.err = false; loadAll(); }
+    }, 'Refresh member list')
+  ));
+  editor.appendChild(step1);
+
+  /* Step 2 - service details */
+  const step2 = section(2, 'Service details', 'Confirm the date, time, and name for this service.');
+  const dateIn = el('input', { class: 'upd-in', type: 'date', value: draft.date, 'aria-label': 'Service date' });
+  const timeIn = el('input', { class: 'upd-in', type: 'time', value: draft.time, 'aria-label': 'Service time' });
+  const labelIn = el('input', { class: 'upd-in', type: 'text', value: draft.label, placeholder: 'e.g. Sunday Worship', 'aria-label': 'Service name' });
+  [['date', dateIn], ['time', timeIn], ['label', labelIn]].forEach(([prop, input]) => {
+    input.addEventListener('change', e => { updateDraftMeta(prop, e.target.value); render(); });
+  });
+  step2.appendChild(el('div', { class: 'admin-meta-grid' },
+    field('Date', dateIn), field('Time', timeIn), field('Service / event', labelIn)
+  ));
+  editor.appendChild(step2);
+
+  /* Step 3 - team assignments */
+  const step3 = section(3, 'Team assignments', `Choose a member for each role from the Google Sheet Roster tab. ${filled} of ${ROLE_ORDER.length} roles are filled.`);
+  step3.appendChild(el('div', { class: 'progress-wrap' },
+    el('div', { class: 'progress-track' }, el('div', { class: 'progress-fill', style: `width:${Math.round((filled / ROLE_ORDER.length) * 100)}%` })),
+    el('span', { class: 'progress-label' }, `${filled}/${ROLE_ORDER.length} roles filled`)
+  ));
+  step3.appendChild(el('p', { class: 'muted', style: 'margin:0 0 14px; font-size:.86rem' },
+    memberNames.length
+      ? `Dropdowns list ${memberNames.length} member${memberNames.length === 1 ? '' : 's'} from the Roster tab. Choose "Other name" for a one-off.`
+      : 'No members loaded from the Roster tab yet. Use "Refresh member list" in step 1.'
+  ));
+
+  const roleGroups = [
+    { title: 'Worship & vocals', keys: ROLE_ORDER.filter(k => ['vx', 'bv1', 'bv2'].includes(k)) },
+    { title: 'Instruments', keys: ROLE_ORDER.filter(k => !['vx', 'bv1', 'bv2'].includes(k)) }
+  ];
+  roleGroups.forEach(group => {
+    if (!group.keys.length) return;
+    const groupEl = el('div', { class: 'role-group' }, el('div', { class: 'role-group-title' }, group.title));
+    const grid = el('div', { class: 'role-grid' });
+    group.keys.forEach(k => {
+      const val = String(draft.team[k] || '');
+      const trimmed = val.trim();
+      const chosenMember = memberNames.find(n => normName(n) === normName(trimmed)) || '';
+      const status = el('span', { class: 'roster-status' });
+      const setStatus = (value) => {
+        const sv = String(value || '').trim();
+        if (!sv) { status.textContent = 'Open'; status.className = 'roster-status open'; return; }
+        if (nameExists(sv)) { status.textContent = 'Assigned'; status.className = 'roster-status filled'; return; }
+        status.textContent = 'Custom'; status.className = 'roster-status custom';
+      };
+      const sel = el('select', { class: 'roster-name roster-select', 'aria-label': ROLE_LABEL[k] },
+        el('option', { value: '' }, 'Open slot'),
+        memberNames.map(n => el('option', { value: n }, n)),
+        el('option', { value: '__custom__' }, 'Other name (not in Roster tab)')
+      );
+      sel.value = chosenMember || (trimmed ? '__custom__' : '');
+      const custom = el('input', {
+        class: 'roster-name roster-custom', type: 'text',
+        value: chosenMember ? '' : val,
+        placeholder: 'Type a name', 'aria-label': `Custom name for ${ROLE_LABEL[k]}`
+      });
+      custom.hidden = sel.value !== '__custom__';
+      sel.addEventListener('change', e => {
+        if (e.target.value === '__custom__') {
+          custom.hidden = false;
+          draft.team[k] = custom.value.trim();
+          custom.focus();
+        } else {
+          custom.hidden = true;
+          custom.value = '';
+          draft.team[k] = e.target.value;
+        }
+        setStatus(draft.team[k]);
+      });
+      custom.addEventListener('input', e => { draft.team[k] = e.target.value; setStatus(e.target.value); });
+      setStatus(val);
+      grid.appendChild(el('div', { class: 'roster-row' },
+        el('div', { class: 'roster-row-top' },
+          el('div', { class: 'roster-role-label' }, el('span', { class: 'role-pill' }, k.toUpperCase()), el('span', null, ROLE_LABEL[k])),
+          status
+        ),
+        el('div', { class: 'roster-field-row' },
+          el('div', { class: 'roster-name-wrap' }, sel, custom),
+          el('button', {
+            class: 'roster-clear', type: 'button',
+            title: `Clear ${ROLE_LABEL[k]}`, 'aria-label': `Clear ${ROLE_LABEL[k]}`,
+            onclick: () => { draft.team[k] = ''; sel.value = ''; custom.value = ''; custom.hidden = true; setStatus(''); }
+          }, '×')
+        )
+      ));
+    });
+    groupEl.appendChild(grid);
+    step3.appendChild(groupEl);
+  });
+  step3.appendChild(el('div', { class: 'roster-toolbar' },
+    el('button', { class: 'btn ghost small', type: 'button', onclick: () => {
+      ROLE_ORDER.forEach(k => { draft.team[k] = ''; });
+      adminState.msg = ''; adminState.err = false; render();
+    } }, 'Clear all roles')
+  ));
+  editor.appendChild(step3);
+
+  /* Step 4 - setlist */
+  const step4 = section(4, 'Setlist', 'Add the songs for this service in order.');
+  const songsGrid = el('div', { class: 'song-lines' });
+  const drawSongs = () => {
+    songsGrid.innerHTML = '';
+    draft.songs.forEach((title, i) => {
+      const inp = el('input', { class: 'upd-in', type: 'text', value: title || '', placeholder: `Song ${i + 1}`, 'aria-label': `Song ${i + 1}` });
+      inp.addEventListener('input', e => { draft.songs[i] = e.target.value; });
+      songsGrid.appendChild(el('div', { class: 'song-line' },
+        el('span', { class: 'n' }, String(i + 1)), inp,
+        el('button', { class: 'song-remove', type: 'button', title: 'Remove song', 'aria-label': `Remove song ${i + 1}`, onclick: () => {
+          draft.songs.splice(i, 1);
+          if (!draft.songs.length) draft.songs = [''];
+          drawSongs();
+        } }, '×')
+      ));
+    });
+    if (draft.songs.length < 12) songsGrid.appendChild(el('button', { class: 'song-add', type: 'button', onclick: () => { draft.songs.push(''); drawSongs(); } }, '+ Add song'));
+  };
+  drawSongs();
+  step4.appendChild(songsGrid);
+  editor.appendChild(step4);
+
+  /* Save & share */
+  const pseudo = () => draftService(draft);
+  const actions = el('section', { class: 'admin-section' },
+    el('div', { class: 'admin-section-head' },
+      el('div', { class: 'section-title' },
+        el('span', { class: 'step-badge' }, '\u2713'),
+        el('div', null, el('h4', null, 'Save & share'), el('p', null, 'Save the roster, preview it, or copy it for the team and the sheet.'))
+      )
+    ),
+    el('div', { class: 'admin-actions' },
+      el('div', { class: 'action-row' },
+        el('span', { class: 'action-label' }, 'Save & review'),
+        el('button', { class: 'btn', type: 'button', disabled: adminState.busy, onclick: saveRosterDraft }, adminState.busy ? 'Saving...' : 'Save roster'),
+        el('button', { class: 'btn ghost', type: 'button', onclick: () => openServiceModal([pseudo()], draft.date) }, 'Preview'),
+        el('button', { class: 'btn ghost', type: 'button', onclick: () => {
+          adminState.draft = svc ? makeDraft(svc) : makeDraft(null);
+          adminState.draft._key = svc ? serviceKey(svc) : '__new__';
+          adminState.key = adminState.draft._key;
+          adminState.originKey = adminState.draft._key;
+          adminState.msg = ''; adminState.err = false; render();
+        } }, 'Reset')
+      ),
+      el('div', { class: 'action-row secondary' },
+        el('span', { class: 'action-label' }, 'Copy & export'),
+        el('button', { class: 'btn ghost', type: 'button', onclick: copyDraftRoster }, 'Copy roster'),
+        el('button', { class: 'btn ghost', type: 'button', onclick: copySheetRow }, 'Copy sheet row'),
+        el('button', { class: 'btn ghost', type: 'button', onclick: copyDraftUpdate }, 'Copy team update'),
+        el('a', { class: 'btn ghost', href: `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/edit`, target: '_blank', rel: 'noopener' }, 'Open Google Sheet')
+      )
+    )
+  );
+  editor.appendChild(actions);
+
+  if (adminState.msg) editor.appendChild(el('div', { class: 'admin-note ' + (adminState.err ? 'warn' : 'good'), role: 'status' }, adminState.msg));
+  editor.appendChild(el('div', { class: 'admin-note' },
+    el('strong', null, 'How saving works: '),
+    'No PIN is needed. Roster edits are saved on this device and shown in the app right away. If the Apps Script web app is connected, the same roster is also sent to it - Google Sheets remains the database. Use "Copy sheet row" to paste the lineup straight into the Lineup tab.'
+  ));
+  wrap.appendChild(editor);
+
+  /* Lower cards: upcoming services + local drafts */
+  const lower = el('div', { class: 'admin-lower' });
+
+  const listCard = el('section', { class: 'admin-card' },
+    el('div', { class: 'admin-card-head' },
+      el('div', null, el('h3', null, 'Upcoming services'), el('p', null, 'Select a service to edit its roster. Locally saved drafts appear here too.')),
+      el('span', { class: 'hint-chip' }, `${list.length} shown`)
+    )
+  );
+  const svcList = el('div', { class: 'admin-service-list' });
+  list.forEach(s => {
+    const filledCount = ROLE_ORDER.filter(k => s.team[k] && s.team[k].raw).length;
+    svcList.appendChild(el('button', {
+      class: 'admin-service-item' + (serviceKey(s) === adminState.key ? ' active' : ''),
+      type: 'button',
+      onclick: () => { adminState.key = serviceKey(s); adminState.originKey = serviceKey(s); adminState.draft = null; adminState.msg = ''; adminState.err = false; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    },
+      el('div', null,
+        el('span', { class: 't' }, `${fmtWeekday(s.date)} · ${fmtTime(s.time)}`),
+        el('span', { class: 's' }, s.label)
+      ),
+      el('span', { class: 'm' }, `${filledCount}/${ROLE_ORDER.length} filled`)
+    ));
+  });
+  if (!list.length) svcList.appendChild(el('div', { class: 'admin-empty' }, 'No upcoming services yet. Use "New service" above or add a row to the Lineup sheet.'));
+  listCard.appendChild(svcList);
+  lower.appendChild(listCard);
+
+  const savedCard = el('section', { class: 'admin-card' },
+    el('div', { class: 'admin-card-head' },
+      el('div', null, el('h3', null, 'Saved on this device'), el('p', null, 'Drafts stay here even if the Apps Script is not connected.')),
+      el('span', { class: 'hint-chip' }, `${draftCount} saved`)
+    )
+  );
+  const keys = Object.keys(drafts).sort();
+  if (!keys.length) savedCard.appendChild(el('div', { class: 'admin-empty' }, 'No local drafts yet. Save a roster to keep a copy on this device.'));
+  else keys.forEach(key => {
+    const d = drafts[key];
+    const filledCount = ROLE_ORDER.filter(k => String(((d.team || {})[k]) || '').trim()).length;
+    savedCard.appendChild(el('div', { class: 'local-row' },
+      el('div', null,
+        el('span', { class: 't' }, `${fmtWeekday(d.date)} · ${fmtTime(d.time)} · ${d.label || 'Worship Service'}`),
+        el('span', { class: 's' }, `${filledCount}/${ROLE_ORDER.length} roles filled`)
+      ),
+      el('div', { class: 'local-actions' },
+        el('button', { class: 'btn ghost small', type: 'button', onclick: () => loadLocalDraft(key) }, 'Load'),
+        el('button', { class: 'btn danger small', type: 'button', onclick: () => { if (confirm('Delete this saved draft?')) { removeLocalDraft(key); render(); } } }, 'Delete')
+      )
+    ));
+  });
+  lower.appendChild(savedCard);
+  wrap.appendChild(lower);
+
+  v.appendChild(wrap);
 }
 
 /* ---------- Booking actions ---------- */
@@ -776,7 +2410,7 @@ async function book(svc, role) {
     const res = await api({ action: 'book', name: state.selected, date: svc.date, time: svc.time, role });
     if (!res || !res.ok) throw new Error((res && res.error) || 'Booking failed');
     state.bookings = res.bookings; state.sig = '';
-    toast('You’re booked. Your admin will confirm you in the lineup.');
+    toast("You're booked. Your admin will confirm you in the lineup.");
   } catch (e) { toast('Could not book: ' + e.message); }
   state.busy = ''; render();
 }
@@ -792,8 +2426,23 @@ async function cancelBooking(svc) {
 }
 
 /* ---------- Events ---------- */
-$('name').addEventListener('change', e => { state.selected = e.target.value; lsSet('worship-person', state.selected); render(); });
-document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { state.view = t.dataset.view; render(); }));
+$('name').addEventListener('change', e => { clearWeek(); state.selected = e.target.value; lsSet('worship-person', state.selected); render(); });
+const navToggle = $('nav-toggle');
+const navShell = $('nav-shell');
+function setNav(open) {
+  if (!navShell || !navToggle) return;
+  navShell.classList.toggle('open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+  const lbl = $('nav-toggle-label'); if (lbl) lbl.textContent = open ? 'Close' : 'Menu';
+}
+if (navToggle) navToggle.addEventListener('click', () => setNav(!navShell.classList.contains('open')));
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  clearWeek(); state.view = t.dataset.view; render(); setNav(false);
+  if (window.innerWidth <= 720) window.scrollTo({ top: 0, behavior: 'smooth' });
+}));
+window.addEventListener('resize', () => { if (window.innerWidth > 720) setNav(false); });
+document.addEventListener('click', (e) => { if (navShell && navShell.classList.contains('open') && !navShell.contains(e.target)) setNav(false); });
+window.addEventListener('hashchange', render);
 $('refresh').addEventListener('click', () => loadAll(true));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) loadAll(); });
 setInterval(() => { if (!document.hidden) loadAll(); }, CONFIG.REFRESH_MS);
@@ -852,6 +2501,50 @@ setInterval(() => { if (!document.hidden) loadAll(); }, CONFIG.REFRESH_MS);
   });
   if (SLIDES.length < 2) { $('prev').hidden = true; $('next').hidden = true; dots.hidden = true; }
   show(0); start();
+})();
+
+/* ---------- Theme toggle ---------- */
+(function initTheme() {
+  const root = document.documentElement;
+  const btn = $('theme-toggle');
+  const icon = $('theme-icon');
+  const label = $('theme-label');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const stored = lsGet('worship-theme');
+  const icons = {
+    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.55 1.55M17.55 17.55l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.55-1.55M17.55 6.45l1.55-1.55"/>'
+  };
+  function effectiveTheme() {
+    const t = root.dataset.theme;
+    if (t === 'dark' || t === 'light') return t;
+    return mq.matches ? 'dark' : 'light';
+  }
+  function apply(theme, persist) {
+    if (theme === 'dark' || theme === 'light') {
+      root.dataset.theme = theme;
+      if (persist) lsSet('worship-theme', theme);
+    } else {
+      delete root.dataset.theme;
+      lsSet('worship-theme', '');
+    }
+    const active = effectiveTheme();
+    const nextIsDark = active !== 'dark';
+    icon.innerHTML = nextIsDark ? icons.moon : icons.sun;
+    label.textContent = nextIsDark ? 'Dark mode' : 'Light mode';
+    btn.setAttribute('aria-label', nextIsDark ? 'Switch to dark mode' : 'Switch to light mode');
+    btn.setAttribute('aria-pressed', String(active === 'dark'));
+    if (meta) meta.setAttribute('content', active === 'dark' ? '#18221d' : '#244235');
+  }
+  if (stored === 'dark' || stored === 'light') root.dataset.theme = stored;
+  apply(root.dataset.theme, false);
+  btn.addEventListener('click', () => {
+    apply(effectiveTheme() === 'dark' ? 'light' : 'dark', true);
+  });
+  mq.addEventListener('change', () => {
+    if (!lsGet('worship-theme')) apply(null, false);
+  });
 })();
 
 /* ---------- Go ---------- */
