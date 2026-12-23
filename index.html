@@ -1419,8 +1419,13 @@ function renderWeek(v, week) {
 }
 
 /* ---------- Team Update tab: builds the weekly chat message ---------- */
-const APP_URL = 'https://tacloban-worship-team.netlify.app';
-const upd = { key: '', call: '', notes: '', draft: null, site: lsGet('worship-site-url') };
+const APP_URL = 'https://bit.ly/4kjsbct';
+const upd = {
+  key: '', draft: null, site: lsGet('worship-site-url'),
+  call: lsGet('worship-upd-call') || '8:30am',
+  attire: lsGet('worship-upd-attire') || 'Christmas Colors',
+  notes: lsGet('worship-upd-notes') || 'Merry Christmas everyone! Happy listening. 😁'
+};
 const UPD_ROLES = [['Worship Leader', ['vx']], ['Back-up Vocals', ['bv1', 'bv2']], ['Electric Guitar', ['eg']], ['Acoustic Guitar', ['ag']], ['Drums', ['dr']], ['Keyboard', ['kb']], ['Bass Guitar', ['bb']]];
 
 function siteBase() {
@@ -1428,23 +1433,22 @@ function siteBase() {
   if (/^https?:\/\/\S+$/i.test(typed)) return typed;
   return APP_URL;
 }
-function myScheduleLink() { return `${siteBase().replace(/^https?:\/\//, '')}/#schedule`; }
 function buildUpdate(svc, o) {
   const day = dateOf(svc.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-  const out = [`${day} · ${fmtTime(svc.time)}`, svc.label, ''];
-  out.push('SETLIST');
-  if (svc.songs.length) svc.songs.forEach((sg, i) => { const k = sg.playKey || sg.key; out.push(`${i + 1}. ${sg.title}${k ? ` (Key: ${k})` : ''}`); });
+  const out = [`${day} · ${fmtTime(svc.time)}`, '', svc.label, '', 'SETLIST', ''];
+  if (svc.songs.length) svc.songs.forEach(sg => out.push(sg.title));
   else out.push('To be announced');
-  out.push('', 'LINEUP');
+  out.push('', '', '', 'LINEUP', '');
   const open = [];
   UPD_ROLES.forEach(([label, keys]) => {
     const names = keys.map(k => svc.team[k].raw).filter(Boolean);
-    if (names.length) out.push(`${label}: ${names.join(', ')}`); else { out.push(`${label}: Open`); open.push(label); }
+    out.push(`${label}: ${names.join(', ')}`);
+    if (!names.length) open.push(label);
   });
-  if (open.length) out.push('', `Open spots: ${open.join(', ')}.${o.booking ? ' Volunteer in the app.' : ''}`);
   if (o.call) out.push('', `Call time: ${o.call}`);
+  if (o.attire) out.push('', `Attire Theme: ${o.attire}`);
   if (o.notes) out.push('', o.notes);
-  out.push('', `My Schedule: ${(o.base || APP_URL).replace(/^https?:\/\//, '')}/#schedule`);
+  out.push('', 'Setlist, keys, chord charts and videos:', '', o.base || APP_URL);
   return { text: out.join('\n'), open };
 }
 async function copyText(text) {
@@ -1464,10 +1468,12 @@ function renderUpdate(v) {
   const keyOf = s => `${s.date}|${s.time}`;
   if (!list.some(s => keyOf(s) === upd.key)) { upd.key = keyOf(list[0]); upd.draft = null; }
   const svcNow = () => list.find(s => keyOf(s) === upd.key) || list[0];
-  const make = () => buildUpdate(svcNow(), { call: upd.call.trim(), notes: upd.notes.trim(), base: siteBase(), booking: bookingEnabled() });
+  const make = () => buildUpdate(svcNow(), {
+    call: upd.call.trim(), attire: upd.attire.trim(), notes: upd.notes.trim(), base: siteBase()
+  });
 
   const status = el('p', { class: 'upd-status' });
-  const ta = el('textarea', { class: 'upd-in', id: 'upd-text', rows: '16', 'aria-label': 'Team update message' });
+  const ta = el('textarea', { class: 'upd-in', id: 'upd-text', rows: '22', 'aria-label': 'Team update message' });
   const paint = (keepDraft) => {
     const r = make();
     ta.value = keepDraft && upd.draft != null ? upd.draft : r.text;
@@ -1475,21 +1481,26 @@ function renderUpdate(v) {
     status.textContent = r.open.length ? `${r.open.length} role${r.open.length === 1 ? '' : 's'} still open: ${r.open.join(', ')}` : 'Lineup is complete';
   };
   const regen = () => { upd.draft = null; paint(false); };
+  const bind = (id, key) => {
+    const input = $(id);
+    input.addEventListener('input', () => { upd[key] = input.value; lsSet('worship-upd-' + key, upd[key]); regen(); });
+    return input;
+  };
 
   const sel = el('select', { id: 'upd-svc', 'aria-label': 'Service' }, list.map(s =>
     el('option', { value: keyOf(s) }, `${dateOf(s.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} · ${fmtTime(s.time)} · ${s.label}`)));
   sel.value = upd.key;
   sel.addEventListener('change', () => { upd.key = sel.value; regen(); });
-  const call = el('input', { class: 'upd-in', id: 'upd-call', type: 'text', placeholder: 'e.g. 8:30 AM', value: upd.call });
-  call.addEventListener('input', () => { upd.call = call.value; regen(); });
-  const notes = el('input', { class: 'upd-in', id: 'upd-notes', type: 'text', placeholder: 'e.g. Wear the team shirt. Rehearsal Saturday 4 PM.', value: upd.notes });
-  notes.addEventListener('input', () => { upd.notes = notes.value; regen(); });
   ta.addEventListener('input', () => { upd.draft = ta.value; });
 
   v.appendChild(el('div', { class: 'upd-grid' },
     el('div', { class: 'wide' }, el('label', { for: 'upd-svc' }, 'Service'), el('div', { class: 'select-wrap' }, sel)),
-    el('div', null, el('label', { for: 'upd-call' }, 'Call time (optional)'), call),
-    el('div', null, el('label', { for: 'upd-notes' }, 'Note for the team (optional)'), notes)));
+    el('div', null, el('label', { for: 'upd-call' }, 'Call time'), el('input', { class: 'upd-in', id: 'upd-call', type: 'text', value: upd.call })),
+    el('div', null, el('label', { for: 'upd-attire' }, 'Attire Theme'), el('input', { class: 'upd-in', id: 'upd-attire', type: 'text', value: upd.attire })),
+    el('div', { class: 'wide' }, el('label', { for: 'upd-notes' }, 'Closing message'), el('input', { class: 'upd-in', id: 'upd-notes', type: 'text', value: upd.notes }))));
+  bind('upd-call', 'call');
+  bind('upd-attire', 'attire');
+  bind('upd-notes', 'notes');
   v.appendChild(status);
   v.appendChild(ta);
   paint(true);
@@ -1500,12 +1511,12 @@ function renderUpdate(v) {
     el('button', { class: 'btn ghost', type: 'button', onclick: () => { regen(); toast('Message reset.'); } }, 'Reset message'));
   v.appendChild(actions);
 
-  const site = el('input', { class: 'upd-in', id: 'upd-site', type: 'url', placeholder: 'https://tacloban-worship-team.netlify.app', value: upd.site });
+  const site = el('input', { class: 'upd-in', id: 'upd-site', type: 'url', placeholder: APP_URL, value: upd.site });
   site.addEventListener('change', () => { upd.site = site.value.trim(); lsSet('worship-site-url', upd.site); upd.draft = null; renderView(); });
   v.appendChild(el('details', { class: 'upd-box' },
-    el('summary', null, 'My Schedule link settings'),
-    el('p', { class: 'muted', style: 'margin:8px 0' }, `The message ends with My Schedule: ${myScheduleLink()}, which opens the My Schedule tab.`),
-    el('label', { for: 'upd-site' }, 'Custom page address (optional)'), site));
+    el('summary', null, 'Website link settings'),
+    el('p', { class: 'muted', style: 'margin:8px 0' }, `The message ends with ${siteBase()} — the short link to the app's My Schedule tab.`),
+    el('label', { for: 'upd-site' }, 'Custom link (optional)'), site));
 }
 
 /* ---------- Campus Schedule tab ---------- */
